@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC Prep Pro — বিষয়ভিত্তিক ৯০ MCQ ও ৭২ CQ প্রশ্নব্যাংক</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #e0e7ff;
+      --board-bg: #fef3c7;
+      --board-text: #92400e;
+      --year-bg: #e0f2fe;
+      --year-text: #075985;
+      --subject-bg: #ede9fe;
+      --subject-text: #5b21b6;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 4px 0;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .practice-panel {
+      border-color: #bfdbfe;
+    }
+
+    .practice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .practice-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+    }
+
+    .practice-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .timer-badge {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-size: 14px;
+      display: none;
+    }
+
+    .summary-box.show {
+      display: block;
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .filter-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .active-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .filters {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding: 0 2px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .subject-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .subject-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .subject-heading {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--subject-text);
+    }
+
+    .subject-stats {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill-board { background: var(--board-bg); color: var(--board-text); }
+    .pill-year { background: var(--year-bg); color: var(--year-text); }
+    .pill-subject { background: var(--subject-bg); color: var(--subject-text); }
+    .pill-type { background: var(--primary-soft); color: var(--primary); }
+
+    .question, .passage {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cq-part {
+      margin: 8px 0;
+      padding-left: 8px;
+    }
+
+    .options-list {
+      list-style: none;
+      margin: 0 0 12px 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .option-btn.picked {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    .option-btn.correct {
+      border-color: #16a34a;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: #dc2626;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .feedback {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .feedback.correct { color: var(--success-text); }
+    .feedback.wrong { color: var(--error-text); }
+
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+    }
+
+    .solution-box.open {
+      display: block;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .practice-panel, .panel, .toolbar-actions, .card-actions, .status-bar { display: none; }
+      .solution-box { display: block; border: 1px solid var(--border); }
+      .subject-section, .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>SSC Prep Pro — বিষয়ভিত্তিক ৯০ MCQ ও ৭২ CQ প্রশ্নব্যাংক</h1>
+        <p class="tagline">প্রতিটি বিষয় আলাদা সেকশনে সাজানো, +৬০ MCQ ও +৬০ CQ সংযুক্ত এবং ১০ মিনিটের অনুশীলন মোডসহ</p>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" onclick="resetAttempt()">রিসেট</button>
+        <button type="button" onclick="window.print()">প্রিন্ট / PDF</button>
+      </div>
+    </div>
+
+    <div class="panel practice-panel">
+      <div class="practice-top">
+        <div>
+          <p class="practice-title" id="modeLabel">অনুশীলন মোড</p>
+          <p class="practice-sub" id="modeDesc">
+            ফিল্টার থেকে পছন্দের বিষয়, বোর্ড, সাল বা ধরন বেছে নিয়ে ১০ মিনিটের প্র্যাকটিস শুরু করুন।
+          </p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="timer-badge" id="timerDisplay">১০:০০</span>
+          <button type="button" class="primary" id="startPracticeBtn" onclick="startPractice()">
+            প্র্যাকটিস শুরু করুন
+          </button>
+          <button type="button" id="submitPracticeBtn" onclick="finishPractice()" style="display: none;">
+            উত্তর জমা দিন
+          </button>
+          <button type="button" id="exitPracticeBtn" onclick="exitPractice()" style="display: none;">
+            বের হন
+          </button>
+        </div>
+      </div>
+      <div class="summary-box" id="practiceSummary"></div>
+    </div>
+
+    <div class="panel">
+      <div class="filter-header">
+        <p class="filter-title">ফিল্টার বার</p>
+        <div class="active-pills" id="activeFilterPills"></div>
+      </div>
+
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="প্রশ্ন, উদ্দীপক, বিষয়, বোর্ড বা সাল লিখে খুঁজুন..."
+        oninput="renderQuestions()"
+      />
+
+      <div class="filters">
+        <div class="filter-group">
+          <label class="filter-label" for="boardFilter">বোর্ড</label>
+          <select id="boardFilter" onchange="renderQuestions()">
+            <option value="">সব বোর্ড</option>
+            <option value="সকল বোর্ড">সকল বোর্ড</option>
+            <option value="ঢাকা বোর্ড">ঢাকা বোর্ড</option>
+            <option value="রাজশাহী বোর্ড">রাজশাহী বোর্ড</option>
+            <option value="চট্টগ্রাম বোর্ড">চট্টগ্রাম বোর্ড</option>
+            <option value="সিলেট বোর্ড">সিলেট বোর্ড</option>
+            <option value="যশোর বোর্ড">যশোর বোর্ড</option>
+            <option value="কুমিল্লা বোর্ড">কুমিল্লা বোর্ড</option>
+            <option value="বরিশাল বোর্ড">বরিশাল বোর্ড</option>
+            <option value="দিনাজপুর বোর্ড">দিনাজপুর বোর্ড</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="yearFilter">সাল</label>
+          <select id="yearFilter" onchange="renderQuestions()">
+            <option value="">সব সাল</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+            <option value="2017">2017</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="subjectFilter">বিষয়</label>
+          <select id="subjectFilter" onchange="renderQuestions()">
+            <option value="">সব বিষয়</option>
+            <option value="হিসাববিজ্ঞান">হিসাববিজ্ঞান</option>
+            <option value="ব্যবসায় উদ্যোগ">ব্যবসায় উদ্যোগ</option>
+            <option value="ফিন্যান্স ও ব্যাংকিং">ফিন্যান্স ও ব্যাংকিং</option>
+            <option value="বাংলা ১ম পত্র">বাংলা ১ম পত্র</option>
+            <option value="বাংলা ২য় পত্র">বাংলা ২য় পত্র</option>
+            <option value="ইংরেজি ১ম পত্র">ইংরেজি ১ম পত্র</option>
+            <option value="ইংরেজি ২য় পত্র">ইংরেজি ২য় পত্র</option>
+            <option value="গণিত">গণিত</option>
+            <option value="তথ্য ও যোগাযোগ প্রযুক্তি">তথ্য ও যোগাযোগ প্রযুক্তি</option>
+            <option value="ধর্ম ও নৈতিক শিক্ষা">ধর্ম ও নৈতিক শিক্ষা</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="typeFilter">ধরন</label>
+          <select id="typeFilter" onchange="renderQuestions()">
+            <option value="">সব ধরন</option>
+            <option value="MCQ">MCQ</option>
+            <option value="CQ">CQ</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="resultCount"></span>
+      <button type="button" onclick="clearFilters()" style="padding: 4px 10px; font-size: 12px;">
+        ফিল্টার মুছুন
+      </button>
+    </div>
+
+    <div id="questionList"></div>
+  </div>
+
+  <script>
+    const subjectOrder = [
+      "হিসাববিজ্ঞান",
+      "ব্যবসায় উদ্যোগ",
+      "ফিন্যান্স ও ব্যাংকিং",
+      "বাংলা ১ম পত্র",
+      "বাংলা ২য় পত্র",
+      "ইংরেজি ১ম পত্র",
+      "ইংরেজি ২য় পত্র",
+      "গণিত",
+      "তথ্য ও যোগাযোগ প্রযুক্তি",
+      "ধর্ম ও নৈতিক শিক্ষা"
+    ];
+
+    const boards = [
+      "ঢাকা বোর্ড",
+      "রাজশাহী বোর্ড",
+      "চট্টগ্রাম বোর্ড",
+      "সিলেট বোর্ড",
+      "যশোর বোর্ড",
+      "কুমিল্লা বোর্ড",
+      "বরিশাল বোর্ড",
+      "দিনাজপুর বোর্ড"
+    ];
+
+    const years = [2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026];
+
+    // ভিত্তি প্রশ্নসমূহ (১২টি CQ + ৩০টি MCQ)
+    const baseQuestions = [
+      // ==================== ১২টি ভিত্তি CQ ====================
+      {
+        id: "cq-base-01",
+        subject: "হিসাববিজ্ঞান",
+        board: "ঢাকা বোর্ড",
+        year: 2023,
+        type: "CQ",
+        passage: "জনাব রফিক ১,৫০,০০০ টাকা মূলধন নিয়ে 'মেসার্স রফিক ট্রেডার্স' শুরু করেন। প্রথম মাসে তিনি নগদে ৫০,০০০ টাকার পণ্য ক্রয় করেন এবং ধারে ৭০,০০০ টাকার পণ্য বিক্রয় করেন। মাস শেষে প্রাপ্য হিসাব থেকে ৪০,০০০ টাকা আদায় হয়।",
+        parts: {
+          ka: "প্রারম্ভিক মূলধনের পরিমাণ নির্ণয় করো।",
+          kha: "লেনদেনগুলোর ভিত্তিতে হিসাব সমীকরণের প্রভাব দেখাও।",
+          ga: "মাস শেষে প্রাপ্য হিসাবের উদ্বৃত্ত নির্ণয় করো।",
+          gha: "হিসাববিজ্ঞানের দৃষ্টিতে উক্ত লেনদেনগুলো লিপিবদ্ধ করার গুরুত্ব বিশ্লেষণ করো।"
+        },
+        solution: "<strong>ক:</strong> ১,৫০,০০০ টাকা।<br/><strong>গ:</strong> ৭০,০০০ − ৪০,০০০ = <strong>৩০,০০০ টাকা</strong>।"
+      },
+      {
+        id: "cq-base-02",
+        subject: "ব্যবসায় উদ্যোগ",
+        board: "যশোর বোর্ড",
+        year: 2024,
+        type: "CQ",
+        passage: "নুসরাত নিজ এলাকার বাঁশ ও বেতের সহজলভ্যতা কাজে লাগিয়ে পরিবেশবান্ধব হস্তশিল্প সামগ্রী তৈরির একটি ক্ষুদ্র প্রতিষ্ঠান গড়ে তোলেন এবং মানসম্মত নকশায় এলাকার নারীদের কর্মসংস্থান সৃষ্টি করেন।",
+        parts: {
+          ka: "ব্যবসায় উদ্যোগ কী?",
+          kha: "আত্মকর্মসংস্থান কেন প্রয়োজন?",
+          ga: "উদ্দীপকের প্রতিষ্ঠানে কোন ধরনের ব্যবসায় পরিবেশের প্রভাব কাজ করেছে?",
+          gha: "নুসরাতের কর্মকাণ্ডকে কি 'সফল ব্যবসায় উদ্যোগ' বলা যায়? মতামত দাও।"
+        },
+        solution: "<strong>ক:</strong> ঝুঁকি নিয়ে লাভের আশায় ব্যবসায় স্থাপনের প্রচেষ্টাই ব্যবসায় উদ্যোগ।<br/><strong>গ ও ঘ:</strong> প্রাকৃতিক সম্পদ ও চাহিদার সুযোগ কাজে লাগিয়ে কর্মসংস্থান সৃষ্টি করায় এটি সফল উদ্যোগ।"
+      },
+      {
+        id: "cq-base-03",
+        subject: "ফিন্যান্স ও ব্যাংকিং",
+        board: "দিনাজপুর বোর্ড",
+        year: 2024,
+        type: "CQ",
+        passage: "জনাব করিম ৫ বছর পর একটি প্রকল্প থেকে ১,০০,০০০ টাকা পেতে চান। ব্যাংকের বার্ষিক সুদের হার ১০% হলে বর্তমান মূল্য নির্ণয় করতে হবে।",
+        parts: {
+          ka: "অর্থের সময়মূল্য কী?",
+          kha: "বাট্টার হার বাড়লে বর্তমান মূল্য কমে কেন?",
+          ga: "৫ বছর পরের ১,০০,০০০ টাকার বর্তমান মূল্য নির্ণয় করো।",
+          gha: "বিনিয়োগ সিদ্ধান্ত গ্রহণে বর্তমান মূল্য নির্ণয়ের গুরুত্ব বিশ্লেষণ করো।"
+        },
+        solution: "<strong>গ:</strong> PV = ১,০০,০০০ / (১.১০)<sup>৫</sup> ≈ <strong>৬২,০৯২.১৩ টাকা</strong>।"
+      },
+      {
+        id: "cq-base-04",
+        subject: "বাংলা ১ম পত্র",
+        board: "সকল বোর্ড",
+        year: 2018,
+        type: "CQ",
+        passage: "সাপ ধরার মন্ত্র শিখে মৃত্যুঞ্জয় সাপুড়ে হয়। বিষধর সাপের দংশনে আক্রান্ত হলে তাবিজ-কবজ ও ওঝার ঝাড়ফুঁক করেও তাকে বাঁচানো যায়নি।",
+        parts: {
+          ka: "গ্রামে কে নাড়ী দেখতে জানত?",
+          kha: "'অভাগীর স্বর্গ' গল্পে সামাজিক অবহেলার দিকটি কীভাবে ফুটে উঠেছে?",
+          ga: "উদ্দীপকের সাথে 'অভাগীর স্বর্গ' গল্পের সাদৃশ্য ও বৈসাদৃশ্য ব্যাখ্যা করো।",
+          gha: "কুসংস্কার ও শ্রেণিবৈষম্যের প্রেক্ষাপটে উদ্দীপক ও গল্পের মূল্যায়ন করো।"
+        },
+        solution: "<strong>ক:</strong> ঠাকুরদাস মুখুয্যে।<br/><strong>গ ও ঘ:</strong> কুসংস্কারের পাশাপাশি গল্পে শ্রেণিবৈষম্য ও শবদাহ বঞ্চনা প্রধান হয়ে উঠেছে।"
+      },
+      {
+        id: "cq-base-05",
+        subject: "বাংলা ২য় পত্র",
+        board: "রাজশাহী বোর্ড",
+        year: 2023,
+        type: "CQ",
+        passage: "নিচের বাক্যগুলো লক্ষ করো: 'বইটি টেবিলের ওপর আছে', 'সূর্য পূর্ব দিকে ওঠে', 'পরিশ্রম করলে সফলতা আসে'।",
+        parts: {
+          ka: "কারক কাকে বলে?",
+          kha: "সরল বাক্য ও জটিল বাক্যের পার্থক্য লেখো।",
+          ga: "উদ্দীপকের বাক্যগুলোর গঠনগত শ্রেণি নির্ণয় করো।",
+          gha: "শুদ্ধ বাক্য গঠনে পদক্রম ও যতিচিহ্নের ভূমিকা বিশ্লেষণ করো।"
+        },
+        solution: "<strong>ক:</strong> বাক্যস্থিত ক্রিয়াপদের সাথে নামপদের সম্পর্ককে কারক বলে।<br/><strong>গ:</strong> 'বইটি টেবিলের ওপর আছে' ও 'সূর্য পূর্ব দিকে ওঠে' সরল বাক্য।"
+      },
+      {
+        id: "cq-base-06",
+        subject: "ইংরেজি ১ম পত্র",
+        board: "ঢাকা বোর্ড",
+        year: 2024,
+        type: "CQ",
+        passage: "Environmental pollution and climate change are global concerns today. Planting trees, saving energy, and raising public awareness can help protect our environment.",
+        parts: {
+          ka: "What is a major global concern mentioned in the passage?",
+          kha: "Why is planting trees important for the environment?",
+          ga: "How can people help protect the environment according to the passage?",
+          gha: "Evaluate the role of individual responsibility in fighting climate change."
+        },
+        solution: "<strong>Answer:</strong> Environmental pollution and climate change are major concerns; planting trees and raising awareness help protect nature."
+      },
+      {
+        id: "cq-base-07",
+        subject: "ইংরেজি ২য় পত্র",
+        board: "সিলেট বোর্ড",
+        year: 2024,
+        type: "CQ",
+        passage: "Read the sentences carefully: (i) They play cricket. (ii) He has lived here since 2018. (iii) If you work hard, you will shine in life.",
+        parts: {
+          ka: "Change sentence (i) into passive voice.",
+          kha: "Why is 'since' used in sentence (ii)?",
+          ga: "Identify the conditional type in sentence (iii).",
+          gha: "Explain how proper tense and prepositions ensure grammatical accuracy."
+        },
+        solution: "<strong>(i) Passive:</strong> Cricket is played by them.<br/><strong>(ii):</strong> 'Since' indicates a starting point of time."
+      },
+      {
+        id: "cq-base-08",
+        subject: "গণিত",
+        board: "ঢাকা বোর্ড",
+        year: 2024,
+        type: "CQ",
+        passage: "x − y = 4 এবং xy = 5 হলে বীজগাণিতিক রাশির মান নির্ণয় করতে হবে।",
+        parts: {
+          ka: "(x + y)² এর সূত্রটি লেখো।",
+          kha: "x² + y² এর মান নির্ণয় করো।",
+          ga: "x³ − y³ এর মান নির্ণয় করো।",
+          gha: "সূত্র প্রয়োগ করে রাশির মান নির্ণয়ের ধাপগুলো ব্যাখ্যা করো।"
+        },
+        solution: "<strong>খ:</strong> (x−y)² + 2xy = 16 + 10 = <strong>26</strong>।<br/><strong>গ:</strong> (x−y)³ + 3xy(x−y) = 64 + 60 = <strong>124</strong>।"
+      },
+      {
+        id: "cq-base-09",
+        subject: "তথ্য ও যোগাযোগ প্রযুক্তি",
+        board: "সিলেট বোর্ড",
+        year: 2024,
+        type: "CQ",
+        passage: "অনলাইনে পরীক্ষার ফলাফল প্রকাশ, ই-লার্নিং প্ল্যাটফর্ম এবং ডিজিটাল ব্যাংকিং সেবার মাধ্যমে সময় ও শ্রম সাশ্রয় হচ্ছে।",
+        parts: {
+          ka: "ই-লার্নিং কী?",
+          kha: "ডিজিটাল নিরাপত্তায় পাসওয়ার্ড কেন গুরুত্বপূর্ণ?",
+          ga: "উদ্দীপকে উল্লিখিত সেবাসমূহ কীভাবে নাগরিক জীবনকে সহজ করেছে তা ব্যাখ্যা করো।",
+          gha: "তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ব্যবহার নিশ্চিত করার উপায় বিশ্লেষণ করো।"
+        },
+        solution: "<strong>ক:</strong> ইলেকট্রনিক মাধ্যম ব্যবহার করে শিক্ষা গ্রহণই ই-লার্নিং।<br/><strong>গ ও ঘ:</strong> দ্রুত সেবা প্রাপ্তি ও নিরাপদ ব্যবহারের জন্য সচেতনতা অপরিহার্য।"
+      },
+      {
+        id: "cq-base-10",
+        subject: "ধর্ম ও নৈতিক শিক্ষা",
+        board: "বরিশাল বোর্ড",
+        year: 2023,
+        type: "CQ",
+        passage: "সততা, আমানতদারিতা ও ন্যায়পরায়ণতা সমাজে পারস্পরিক আস্থা ও শান্তি প্রতিষ্ঠা করে। ব্যবসায়িক লেনদেনে সত্যবাদিতা মানুষকে সম্মানিত করে।",
+        parts: {
+          ka: "আমানত অর্থ কী?",
+          kha: "সততা মানুষকে কীভাবে মর্যাদাশীল করে?",
+          ga: "উদ্দীপকের আলোকে সামাজিক জীবনে নৈতিক মূল্যবোধের প্রভাব ব্যাখ্যা করো।",
+          gha: "ব্যবসায় ও সমাজজীবনে সততা অনুশীলনের প্রয়োজনীয়তা মূল্যায়ন করো।"
+        },
+        solution: "<strong>ক:</strong> গচ্ছিত রাখা সম্পদ বা বিশ্বাস রক্ষা করা।<br/><strong>গ ও ঘ:</strong> সততা ও আমানতদারিতা সমাজে আস্থা ও শৃঙ্খলা বজায় রাখে।"
+      },
+      {
+        id: "cq-base-11",
+        subject: "হিসাববিজ্ঞান",
+        board: "রাজশাহী বোর্ড",
+        year: 2024,
+        type: "CQ",
+        passage: "'পদ্মা এন্টারপ্রাইজ'-এর রেওয়ামিলে প্রাপ্য হিসাব ৬৫,০০০ টাকা এবং অনাদায়ী পাওনা সঞ্চিতি ৩,০০০ টাকা ছিল। বছর শেষে আরও ৫,০০০ টাকার পণ্য বাকিতে বিক্রয় করা হয়েছে এবং প্রাপ্য হিসাবের ওপর ৫% হারে অনাদায়ী পাওনা সঞ্চিতি ধার্য করতে হবে।",
+        parts: {
+          ka: "সমন্বিত প্রাপ্য হিসাব নির্ণয় করো।",
+          kha: "নতুন অনাদায়ী পাওনা সঞ্চিতি নির্ণয় করো।",
+          ga: "আয় বিবরণীতে অনাদায়ী পাওনা খরচ কত টাকা দেখানো হবে?",
+          gha: "আর্থিক অবস্থার বিবরণীতে প্রাপ্য হিসাবের উপস্থাপনা ব্যাখ্যা করো।"
+        },
+        solution: "<strong>ক:</strong> ৭০,০০০ টাকা।<br/><strong>খ:</strong> ৩,৫০০ টাকা।<br/><strong>গ:</strong> ৩,৫০০ − ৩,০০০ = <strong>৫০০ টাকা</strong>।"
+      },
+      {
+        id: "cq-base-12",
+        subject: "ফিন্যান্স ও ব্যাংকিং",
+        board: "চট্টগ্রাম বোর্ড",
+        year: 2025,
+        type: "CQ",
+        passage: "মি. সাজ্জাদ একটি ব্যাংকে ৮% বার্ষিক সরল সুদে ৫০,০০০ টাকা ৪ বছরের জন্য জমা রাখেন।",
+        parts: {
+          ka: "সরল সুদ কী?",
+          kha: "চক্রবৃদ্ধি সুদ কেন সরল সুদের চেয়ে বেশি হয়?",
+          ga: "৪ বছর পর মোট সুদাসল নির্ণয় করো।",
+          gha: "দীর্ঘমেয়াদি সঞ্চয়ে সরল ও চক্রবৃদ্ধি সুদের তুলনামূলক প্রভাব বিশ্লেষণ করো।"
+        },
+        solution: "<strong>গ:</strong> সুদ ১৬,০০০ টাকা; মোট সুদাসল = <strong>৬৬,০০০ টাকা</strong>।"
+      },
+
+      // ==================== ৩০টি ভিত্তি MCQ ====================
+      {
+        id: "mcq-base-01",
+        subject: "হিসাববিজ্ঞান",
+        board: "চট্টগ্রাম বোর্ড",
+        year: 2023,
+        type: "MCQ",
+        question: "হিসাব সমীকরণের সঠিক রূপ কোনটি?",
+        options: ["সম্পদ = দায় + মালিকানাস্বত্ব", "সম্পদ = দায় − মালিকানাস্বত্ব", "মালিকানাস্বত্ব = সম্পদ + দায়", "দায় = সম্পদ + মালিকানাস্বত্ব"],
+        answerIndex: 0,
+        solution: "মৌলিক হিসাব সমীকরণ হলো: <strong>সম্পদ = দায় + মালিকানাস্বত্ব</strong>।"
+      },
+      {
+        id: "mcq-base-02",
+        subject: "হিসাববিজ্ঞান",
+        board: "সিলেট বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "কোনটি মূলধন জাতীয় ব্যয়?",
+        options: ["যন্ত্রপাতি ক্রয়", "দোকান ভাড়া প্রদান", "কর্মচারীর বেতন প্রদান", "মেরামত খরচ"],
+        answerIndex: 0,
+        solution: "যন্ত্রপাতি ক্রয় দীর্ঘমেয়াদি সুবিধা দেয় বলে এটি মূলধন জাতীয় ব্যয়।"
+      },
+      {
+        id: "mcq-base-03",
+        subject: "হিসাববিজ্ঞান",
+        board: "দিনাজপুর বোর্ড",
+        year: 2025,
+        type: "MCQ",
+        question: "ধারে পণ্য ক্রয় করলে কোন হিসাবটি ক্রেডিট হয়?",
+        options: ["প্রদেয় হিসাব", "নগদান হিসাব", "ক্রয় হিসাব", "বিক্রয় হিসাব"],
+        answerIndex: 0,
+        solution: "ধারে পণ্য ক্রয় করলে ক্রয় হিসাব ডেবিট এবং প্রদেয় হিসাব ক্রেডিট হয়।"
+      },
+      {
+        id: "mcq-base-04",
+        subject: "ব্যবসায় উদ্যোগ",
+        board: "রাজশাহী বোর্ড",
+        year: 2022,
+        type: "MCQ",
+        question: "একজন সফল উদ্যোক্তার অন্যতম প্রধান বৈশিষ্ট্য কোনটি?",
+        options: ["ঝুঁকি গ্রহণের মানসিকতা", "পরনির্ভরশীলতা", "অলসতা", "আত্মকেন্দ্রিকতা"],
+        answerIndex: 0,
+        solution: "ঝুঁকি গ্রহণ করে লাভের সম্ভাবনা তৈরি করা উদ্যোক্তার অন্যতম বৈশিষ্ট্য।"
+      },
+      {
+        id: "mcq-base-05",
+        subject: "ব্যবসায় উদ্যোগ",
+        board: "সিলেট বোর্ড",
+        year: 2023,
+        type: "MCQ",
+        question: "একক মালিকানা ব্যবসায়ের প্রধান সুবিধা কোনটি?",
+        options: ["সহজ গঠন ও পরিচালনা", "অসীম দায়", "বৃহৎ মূলধন সংগ্রহ", "চিরন্তন অস্তিত্ব"],
+        answerIndex: 0,
+        solution: "একক মালিকানা ব্যবসায় সহজে গঠন ও পরিচালনা করা যায়।"
+      },
+      {
+        id: "mcq-base-06",
+        subject: "ব্যবসায় উদ্যোগ",
+        board: "বরিশাল বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "ব্যবসায় পরিবেশের কোন উপাদানটি প্রাকৃতিক পরিবেশের অন্তর্ভুক্ত?",
+        options: ["জলবায়ু ও ভূপ্রকৃতি", "আইনশৃঙ্খলা", "শিক্ষার হার", "মূলধনের জোগান"],
+        answerIndex: 0,
+        solution: "জলবায়ু ও ভূপ্রকৃতি প্রাকৃতিক পরিবেশের উপাদান।"
+      },
+      {
+        id: "mcq-base-07",
+        subject: "ফিন্যান্স ও ব্যাংকিং",
+        board: "চট্টগ্রাম বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "অর্থের সময়মূল্যের প্রধান কারণ কী?",
+        options: ["সুদের হার ও অনিশ্চয়তা", "মুদ্রা ছাপানো", "ব্যাংকের সংখ্যা", "শেয়ার বাজারের পতন"],
+        answerIndex: 0,
+        solution: "সুদের হার ও ভবিষ্যতের অনিশ্চয়তার কারণে অর্থের সময়মূল্য সৃষ্টি হয়।"
+      },
+      {
+        id: "mcq-base-08",
+        subject: "ফিন্যান্স ও ব্যাংকিং",
+        board: "বরিশাল বোর্ড",
+        year: 2023,
+        type: "MCQ",
+        question: "বাণিজ্যিক ব্যাংকের প্রধান উদ্দেশ্য কোনটি?",
+        options: ["মুনাফা অর্জন", "নোট প্রচলন", "সরকারকে ঋণ প্রদান", "মুদ্রাবাজার নিয়ন্ত্রণ"],
+        answerIndex: 0,
+        solution: "বাণিজ্যিক ব্যাংকের মূল উদ্দেশ্য মুনাফা অর্জন।"
+      },
+      {
+        id: "mcq-base-09",
+        subject: "ফিন্যান্স ও ব্যাংকিং",
+        board: "ঢাকা বোর্ড",
+        year: 2025,
+        type: "MCQ",
+        question: "কোন ঝুঁকিটি বিনিয়োগকারী নিজে নিয়ন্ত্রণ করতে পারেন না?",
+        options: ["বাজার বা সিস্টেমেটিক ঝুঁকি", "ব্যবস্থাপনাগত ঝুঁকি", "বিনিয়োগ সিদ্ধান্তজনিত ঝুঁকি", "তারল্য ব্যবস্থাপনা ঝুঁকি"],
+        answerIndex: 0,
+        solution: "সামগ্রিক বাজার ও অর্থনীতির পরিবর্তনের সাথে জড়িত সিস্টেমেটিক ঝুঁকি নিয়ন্ত্রণ করা যায় না।"
+      },
+      {
+        id: "mcq-base-10",
+        subject: "বাংলা ১ম পত্র",
+        board: "সকল বোর্ড",
+        year: 2018,
+        type: "MCQ",
+        question: "বাংলা সাহিত্যে আধুনিক উপন্যাসের সূত্রপাত ঘটে কখন?",
+        options: ["দেড়শ বছর আগে", "দুইশ বছর আগে", "আড়াইশ বছর আগে", "তিনশ বছর আগে"],
+        answerIndex: 0,
+        solution: "বাংলা সাহিত্যে আধুনিক উপন্যাসের সূত্রপাত প্রায় দেড়শ বছর আগে।"
+      },
+      {
+        id: "mcq-base-11",
+        subject: "বাংলা ১ম পত্র",
+        board: "বরিশাল বোর্ড",
+        year: 2017,
+        type: "MCQ",
+        question: "'শিক্ষা ও মনুষ্যত্ব' প্রবন্ধে মানুষের কোন সত্তার কথা বলা হয়েছে?",
+        options: ["জীবসত্তা ও মানবসত্তা", "অর্থসত্তা ও সমাজসত্তা", "জ্ঞানসত্তা ও কর্মসত্তা", "দেহসত্তা ও রাষ্ট্রসত্তা"],
+        answerIndex: 0,
+        solution: "মোতাহার হোসেন চৌধুরী জীবসত্তা ও মানবসত্তার ধারণা উপস্থাপন করেছেন।"
+      },
+      {
+        id: "mcq-base-12",
+        subject: "বাংলা ১ম পত্র",
+        board: "চট্টগ্রাম বোর্ড",
+        year: 2017,
+        type: "MCQ",
+        question: "'বহিপীর' নাটকে বহিপীরের সাথে কার বিয়ে হয়েছিল?",
+        options: ["তাহেরার", "হাশেমা বানুর", "খোদেজার", "নাসিমার"],
+        answerIndex: 0,
+        solution: "'বহিপীর' নাটকের একটি প্রধান চরিত্র তাহেরা।"
+      },
+      {
+        id: "mcq-base-13",
+        subject: "বাংলা ২য় পত্র",
+        board: "ঢাকা বোর্ড",
+        year: 2023,
+        type: "MCQ",
+        question: "'অগ্নি' শব্দের সমার্থক শব্দ কোনটি?",
+        options: ["অনল", "বারি", "সমীর", "অবনী"],
+        answerIndex: 0,
+        solution: "অনল, পাবক, বহ্নি—এগুলো অগ্নির সমার্থক শব্দ।"
+      },
+      {
+        id: "mcq-base-14",
+        subject: "বাংলা ২য় পত্র",
+        board: "রাজশাহী বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "'জল' শব্দের বিপরীত শব্দ কোনটি?",
+        options: ["স্থল", "নদী", "সাগর", "মেঘ"],
+        answerIndex: 0,
+        solution: "'জল'-এর বিপরীত শব্দ 'স্থল'।"
+      },
+      {
+        id: "mcq-base-15",
+        subject: "বাংলা ২য় পত্র",
+        board: "কুমিল্লা বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "ক্রিয়ার মূল অংশকে কী বলে?",
+        options: ["ধাতু", "উপসর্গ", "প্রত্যয়", "কারক"],
+        answerIndex: 0,
+        solution: "ক্রিয়াপদের মূল অংশকে ধাতু বা ক্রিয়ামূল বলে।"
+      },
+      {
+        id: "mcq-base-16",
+        subject: "ইংরেজি ১ম পত্র",
+        board: "ঢাকা বোর্ড",
+        year: 2023,
+        type: "MCQ",
+        question: "What is the synonym of the word 'Ancient'?",
+        options: ["Old", "Modern", "New", "Recent"],
+        answerIndex: 0,
+        solution: "'Ancient' means very old or belonging to the distant past."
+      },
+      {
+        id: "mcq-base-17",
+        subject: "ইংরেজি ১ম পত্র",
+        board: "চট্টগ্রাম বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "Which one is an antonym of 'Honest'?",
+        options: ["Dishonest", "Truthful", "Sincere", "Fair"],
+        answerIndex: 0,
+        solution: "The antonym of 'Honest' is 'Dishonest'."
+      },
+      {
+        id: "mcq-base-18",
+        subject: "ইংরেজি ১ম পত্র",
+        board: "যশোর বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "The word 'Global' means:",
+        options: ["Worldwide", "Local", "Narrow", "Private"],
+        answerIndex: 0,
+        solution: "'Global' means relating to the whole world or worldwide."
+      },
+      {
+        id: "mcq-base-19",
+        subject: "ইংরেজি ২য় পত্র",
+        board: "যশোর বোর্ড",
+        year: 2023,
+        type: "MCQ",
+        question: "He has been living here ___ 2018.",
+        options: ["since", "for", "in", "at"],
+        answerIndex: 0,
+        solution: "A specific starting point of time like '2018' takes 'since'."
+      },
+      {
+        id: "mcq-base-20",
+        subject: "ইংরেজি ২য় পত্র",
+        board: "সিলেট বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "The passive form of 'They play cricket' is:",
+        options: ["Cricket is played by them", "Cricket was played by them", "Cricket has played by them", "Cricket is playing by them"],
+        answerIndex: 0,
+        solution: "Present indefinite 'They play cricket' becomes 'Cricket is played by them'."
+      },
+      {
+        id: "mcq-base-21",
+        subject: "ইংরেজি ২য় পত্র",
+        board: "রাজশাহী বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "Which one is a countable noun?",
+        options: ["Book", "Water", "Rice", "Honesty"],
+        answerIndex: 0,
+        solution: "'Book' can be counted individually, so it is a countable noun."
+      },
+      {
+        id: "mcq-base-22",
+        subject: "গণিত",
+        board: "ঢাকা বোর্ড",
+        year: 2017,
+        type: "MCQ",
+        question: "x − y = 4 এবং xy = 5 হলে, x² + y² এর মান কত?",
+        options: ["26", "16", "21", "11"],
+        answerIndex: 0,
+        solution: "x² + y² = (x − y)² + 2xy = 16 + 10 = <strong>26</strong>।"
+      },
+      {
+        id: "mcq-base-23",
+        subject: "গণিত",
+        board: "দিনাজপুর বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "একটি ত্রিভুজের তিন কোণের সমষ্টি কত ডিগ্রি?",
+        options: ["180°", "90°", "270°", "360°"],
+        answerIndex: 0,
+        solution: "যেকোনো সমতল ত্রিভুজের তিন কোণের সমষ্টি <strong>180°</strong>।"
+      },
+      {
+        id: "mcq-base-24",
+        subject: "গণিত",
+        board: "কুমিল্লা বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "মৌলিক সংখ্যা কোনটি?",
+        options: ["7", "9", "15", "21"],
+        answerIndex: 0,
+        solution: "7-এর গুণনীয়ক কেবল 1 এবং 7; তাই এটি মৌলিক সংখ্যা।"
+      },
+      {
+        id: "mcq-base-25",
+        subject: "তথ্য ও যোগাযোগ প্রযুক্তি",
+        board: "কুমিল্লা বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "বাইনারি সংখ্যা পদ্ধতিতে ভিত্তি বা বেস কত?",
+        options: ["2", "8", "10", "16"],
+        answerIndex: 0,
+        solution: "বাইনারি সংখ্যা পদ্ধতিতে ০ ও ১—এই দুটি অঙ্ক ব্যবহৃত হয় বলে এর ভিত্তি <strong>2</strong>।"
+      },
+      {
+        id: "mcq-base-26",
+        subject: "তথ্য ও যোগাযোগ প্রযুক্তি",
+        board: "ঢাকা বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "কোনটি আউটপুট ডিভাইস?",
+        options: ["মনিটর", "কীবোর্ড", "মাউস", "স্ক্যানার"],
+        answerIndex: 0,
+        solution: "মনিটর প্রক্রিয়াকৃত তথ্য বা ফলাফল প্রদর্শন করে বলে এটি আউটপুট ডিভাইস।"
+      },
+      {
+        id: "mcq-base-27",
+        subject: "তথ্য ও যোগাযোগ প্রযুক্তি",
+        board: "চট্টগ্রাম বোর্ড",
+        year: 2025,
+        type: "MCQ",
+        question: "ক্লাউড স্টোরেজের প্রধান সুবিধা কোনটি?",
+        options: ["যেকোনো স্থান থেকে ডেটা অ্যাক্সেস", "ইন্টারনেট ছাড়াই সীমাহীন স্থান", "হার্ডডিস্ক নষ্ট হওয়ার ঝুঁকি বৃদ্ধি", "ডেটা শেয়ারিং অসম্ভব করা"],
+        answerIndex: 0,
+        solution: "ক্লাউড স্টোরেজের মাধ্যমে ইন্টারনেট সংযোগ থাকলে যেকোনো স্থান থেকে ফাইল সংরক্ষণ ও ব্যবহার করা যায়।"
+      },
+      {
+        id: "mcq-base-28",
+        subject: "ধর্ম ও নৈতিক শিক্ষা",
+        board: "বরিশাল বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "সততা ও ন্যায়পরায়ণতা মানুষের কোন গুণের পরিচায়ক?",
+        options: ["নৈতিক চরিত্রের", "অর্থনৈতিক অবস্থার", "শারীরিক শক্তির", "ভৌগোলিক অবস্থানের"],
+        answerIndex: 0,
+        solution: "সততা ও ন্যায়পরায়ণতা মানুষের উত্তম নৈতিক চরিত্রের পরিচায়ক।"
+      },
+      {
+        id: "mcq-base-29",
+        subject: "ধর্ম ও নৈতিক শিক্ষা",
+        board: "রাজশাহী বোর্ড",
+        year: 2024,
+        type: "MCQ",
+        question: "আমানত রক্ষা করা কী ধরনের গুণ?",
+        options: ["মহৎ নৈতিক গুণ", "অর্থনৈতিক লেনদেন", "প্রাকৃতিক নিয়ম", "ভৌগোলিক বৈশিষ্ট্য"],
+        answerIndex: 0,
+        solution: "আমানত রক্ষা করা একটি মহান নৈতিক ও সামাজিক গুণ।"
+      },
+      {
+        id: "mcq-base-30",
+        subject: "ধর্ম ও নৈতিক শিক্ষা",
+        board: "সিলেট বোর্ড",
+        year: 2025,
+        type: "MCQ",
+        question: "পরোপকার ও সহনশীলতা সমাজে কী সৃষ্টি করে?",
+        options: ["সম্প্রীতি ও ভ্রাতৃত্ব", "বিদ্বেষ ও বিভেদ", "অরাজকতা", "অবিশ্বাস"],
+        answerIndex: 0,
+        solution: "পরোপকার ও সহনশীলতা সমাজে পারস্পরিক সম্প্রীতি ও সৌহার্দ্য গড়ে তোলে।"
+      }
+    ];
+
+    // প্রতিটি বিষয়ে ৬টি করে বাড়তি MCQ (মোট ১০ × ৬ = ৬০টি MCQ)
+    const extraMcqTemplates = {
+      "হিসাববিজ্ঞান": [
+        { q: "জাবেদাকে কী বলা হয়?", opts: ["হিসাবের প্রাথমিক বই", "হিসাবের পাকা বই", "আর্থিক বিবরণী", "বাজেট তালিকা"], ans: 0, sol: "লেনদেন প্রথম জাবেদায় লিপিবদ্ধ করা হয় বলে একে প্রাথমিক বই বলে।" },
+        { q: "খতিয়ানকে কী বলা হয়?", opts: ["হিসাবের পাকা বই", "খসড়া তালিকা", "ভাউচার বহি", "চালান বহি"], ans: 0, sol: "খতিয়ান থেকে প্রতিটি হিসাবের প্রকৃত জের পাওয়া যায় বলে একে পাকা বই বলে।" },
+        { q: "মালিক কর্তৃক ব্যক্তিগত প্রয়োজনে অর্থ উত্তোলন করলে কী হয়?", opts: ["মালিকানাস্বত্ব কমে", "সম্পদ বাড়ে", "দায় বাড়ে", "আয় বাড়ে"], ans: 0, sol: "উত্তোলন মালিকানাস্বত্ব ও নগদ সম্পদ উভয়ই হ্রাস করে।" },
+        { q: "কোনটি চলতি সম্পদ?", opts: ["প্রাপ্য হিসাব", "আসবাবপত্র", "ভূমি", "কলকব্জা"], ans: 0, sol: "প্রাপ্য হিসাব স্বল্পমেয়াদে নগদে রূপান্তরযোগ্য বলে চলতি সম্পদ।" },
+        { q: "বিক্রয় ফেরত জাবেদায় কোন লেনদেন লেখা হয়?", opts: ["ধারে বিক্রয়কৃত পণ্য ফেরত", "নগদ পণ্য ক্রয়", "ধারে পণ্য ক্রয়", "বেতন প্রদান"], ans: 0, sol: "বাকিতে বিক্রিত পণ্য ফেরত এলে বিক্রয় ফেরত জাবেদায় লেখা হয়।" },
+        { q: "বকেয়া খরচ কোন ধরনের হিসাব?", opts: ["চলতি দায়", "স্থায়ী সম্পদ", "মূলধন", "অলীক সম্পদ"], ans: 0, sol: "প্রদেয় কিন্তু অপরিশোধিত খরচ চলতি দায় হিসেবে গণ্য হয়।" }
+      ],
+      "ব্যবসায় উদ্যোগ": [
+        { q: "ব্যবসায়ের প্রধান উদ্দেশ্য কোনটি?", opts: ["মুনাফা অর্জন", "বিনোদন", "দাতব্য সেবা", "প্রচারণা"], ans: 0, sol: "মুনাফা অর্জনের উদ্দেশ্যে ঝুঁকি নিয়ে পরিচালিত অর্থনৈতিক কর্মকাণ্ডই ব্যবসায়।" },
+        { q: "শিল্পের প্রধান শাখা কয়টি?", opts: ["৩টি", "২টি", "৪টি", "৫টি"], ans: 0, sol: "শিল্পকে প্রধানত প্রজনন, নিষ্কাশন, নির্মাণ, উৎপাদন ও সেবা—এই শ্রেণিতে ভাগ করা হয়; মূল ধারায় উৎপাদন, সেবা ও নির্মাণ/প্রজনন আলোচিত হয়।" },
+        { q: "বাণিজ্যের প্রধান কাজ কোনটি?", opts: ["বণ্টনগত প্রতিবন্ধকতা দূর করা", "কাঁচামাল উত্তোলন", "কারখানা নির্মাণ", "শ্রমিক নিয়োগ"], ans: 0, sol: "বাণিজ্য পণ্য ও সেবার মালিকানা ও স্থানগত বাধা দূর করে।" },
+        { q: "অংশীদারি ব্যবসায়ের সর্বোচ্চ সদস্য সংখ্যা কত (ব্যাংকিং ছাড়া)?", opts: ["২০ জন", "১০ জন", "৫০ জন", "১০০ জন"], ans: 0, sol: "সাধারণ অংশীদারি ব্যবসায়ের সর্বোচ্চ সদস্য সংখ্যা ২০ জন (ব্যাংকিংয়ে ১০ জন)।" },
+        { q: "কোনটি ব্যবসায়ের অভ্যন্তরীণ পরিবেশের উপাদান?", opts: ["ব্যবস্থাপনা ও কর্মী", "আইনগত নীতি", "আন্তর্জাতিক বাজার", "আবহাওয়া"], ans: 0, sol: "প্রতিষ্ঠানের অভ্যন্তরীণ ব্যবস্থাপনা ও জনবল অভ্যন্তরীণ পরিবেশের অংশ।" },
+        { q: "আত্মকর্মসংস্থানের বড় সুবিধা কোনটি?", opts: ["স্বাধীনভাবে কাজের সুযোগ", "নির্ধারিত বেতন", "অবসর ভাতা", "সরকারি বদলি"], ans: 0, sol: "আত্মকর্মসংস্থানে নিজের দক্ষতা ও শ্রমে স্বাধীনভাবে আয় করা যায়।" }
+      ],
+      "ফিন্যান্স ও ব্যাংকিং": [
+        { q: "চক্রবৃদ্ধি সুদের ক্ষেত্রে সুদ কিসের ওপর হিসাব করা হয়?", opts: ["পূর্ববর্তী সুদাসলের ওপর", "শুধু আসলের ওপর", "শুধু করের ওপর", "শুধু লভ্যাংশের ওপর"], ans: 0, sol: "চক্রবৃদ্ধি সুদে প্রতি মেয়াদ শেষে সুদ আসলের সাথে যুক্ত হয়ে পরবর্তী সুদ গণনা করা হয়।" },
+        { q: "শেয়ার ও বন্ডের মধ্যে কোনটি নির্দিষ্ট সুদ বা কুপন দেয়?", opts: ["বন্ড", "সাধারণ শেয়ার", "ক্রেতা তালিকা", "চালান"], ans: 0, sol: "বন্ড সাধারণত নির্ধারিত হারে সুদ প্রদান করে।" },
+        { q: "বাণিজ্যিক ব্যাংক কীভাবে তহবিল সংগ্রহ করে?", opts: ["আমানত গ্রহণের মাধ্যমে", "নোট ছাপিয়ে", "কর আদায় করে", "বাজেট ঘাটতি পূরণ করে"], ans: 0, sol: "বাণিজ্যিক ব্যাংক জনগণের কাছ থেকে আমানত সংগ্রহ করে ঋণ দেয়।" },
+        { q: "তারল্য ও মুনাফার মধ্যে সম্পর্ক কেমন?", opts: ["বিপরীতমুখী", "সমানুপাতিক", "অপরিবর্তনীয়", "কোনো সম্পর্ক নেই"], ans: 0, sol: "নগদ অর্থ বেশি রাখলে তারল্য বাড়ে কিন্তু মুনাফা কমার সম্ভাবনা থাকে।" },
+        { q: "ব্যাংক হিসাব খোলার প্রাথমিক দলিল কোনটি?", opts: ["আবেদন ফরম ও পরিচয়পত্র", "বিক্রয় চালান", "অডিট রিপোর্ট", "শেয়ার সার্টিফিকেট"], ans: 0, sol: "ব্যাংক হিসাব খুলতে নির্ধারিত ফরম ও পরিচয় যাচাইয়ের কাগজপত্র প্রয়োজন হয়।" },
+        { q: "মূলধন বাজেটিং সিদ্ধান্ত কোন ধরনের?", opts: ["দীর্ঘমেয়াদি বিনিয়োগ সিদ্ধান্ত", "দৈনন্দিন নগদ ব্যয়", "স্বল্পমেয়াদি বেতন", "খুচরা ক্রয়"], ans: 0, sol: "স্থায়ী সম্পদে দীর্ঘমেয়াদি বিনিয়োগের সিদ্ধান্তই মূলধন বাজেটিং।" }
+      ],
+      "বাংলা ১ম পত্র": [
+        { q: "'অভাগীর স্বর্গ' গল্পের লেখক কে?", opts: ["শরৎচন্দ্র চট্টোপাধ্যায়", "রবীন্দ্রনাথ ঠাকুর", "কাজী নজরুল ইসলাম", "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"], ans: 0, sol: "'অভাগীর স্বর্গ' গল্পটি শরৎচন্দ্র চট্টোপাধ্যায়ের লেখা।" },
+        { q: "'মানুষ' কবিতাটি কার লেখা?", opts: ["কাজী নজরুল ইসলাম", "জীবনানন্দ দাশ", "জসীমউদ্‌দীন", "সুফিয়া কামাল"], ans: 0, sol: "'মানুষ' কবিতাটির রচয়িতা কাজী নজরুল ইসলাম।" },
+        { q: "'পল্লিজননী' কবিতায় অসুস্থ ছেলের নাম কী?", opts: ["খোকা", "অপু", "বুধা", "মৃত্যুঞ্জয়"], ans: 0, sol: "'পল্লিজননী' কবিতায় মায়ের অসুস্থ সন্তানের নাম খোকা।" },
+        { q: "'কাকতাড়ুয়া' উপন্যাসের রচয়িতা কে?", opts: ["সেলিনা হোসেন", "হুমায়ূন আহমেদ", "আখতারুজ্জামান ইলিয়াস", "শওকত ওসমান"], ans: 0, sol: "মুক্তিযুদ্ধভিত্তিক 'কাকতাড়ুয়া' উপন্যাসের লেখক সেলিনা হোসেন।" },
+        { q: "'বহিপীর' নাটকটির নাট্যকার কে?", opts: ["সৈয়দ ওয়ালীউল্লাহ", "মুনীর চৌধুরী", "নুরুল মোমেন", "সেলিম আল দীন"], ans: 0, sol: "'বহিপীর' নাটকের নাট্যকার সৈয়দ ওয়ালীউল্লাহ।" },
+        { q: "প্রমথ চৌধুরীর ছদ্মনাম কী ছিল?", opts: ["বীরবল", "ভানুসিংহ ঠাকুর", "নীললোহিত", "বনফুল"], ans: 0, sol: "প্রমথ চৌধুরী 'বীরবল' ছদ্মনামে লিখতেন।" }
+      ],
+      "বাংলা ২য় পত্র": [
+        { q: "বাংলা বর্ণমালায় স্বরবর্ণের সংখ্যা কত?", opts: ["১১টি", "১০টি", "১২টি", "৯টি"], ans: 0, sol: "বাংলা বর্ণমালায় স্বরবর্ণ ১১টি এবং ব্যঞ্জনবর্ণ ৩৯টি।" },
+        { q: "বাংলা ব্যঞ্জনবর্ণের সংখ্যা কত?", opts: ["৩৯টি", "৩৮টি", "৪০টি", "৩৫টি"], ans: 0, sol: "বাংলা বর্ণমালায় ব্যঞ্জনবর্ণ ৩৯টি।" },
+        { q: "'চন্দ্র' শব্দের সমার্থক শব্দ কোনটি?", opts: ["শশী", "রবি", "তপন", "ভানু"], ans: 0, sol: "শশী, চাঁদ, সোম—এগুলো চন্দ্রের সমার্থক শব্দ।" },
+        { q: "'অন্ধকার'-এর বিপরীত শব্দ কোনটি?", opts: ["আলো", "তমস", "তিমির", "আঁধার"], ans: 0, sol: "'অন্ধকার'-এর বিপরীত শব্দ 'আলো'।" },
+        { q: "বাক্যের শেষে কিসের বিরতি সবচেয়ে বেশি?", opts: ["দাড়ি", "কমা", "সেমিকোলন", "কোলন"], ans: 0, sol: "বাক্য সম্পূর্ণ হলে দাড়ি (।) বসে এবং বিরতি সবচেয়ে বেশি হয়।" },
+        { q: "শব্দের আগে বসে নতুন শব্দ গঠন করে কী?", opts: ["উপসর্গ", "প্রত্যয়", "বিভক্তি", "অনুসর্গ"], ans: 0, sol: "উপসর্গ শব্দের পূর্বে বসে নতুন অর্থবোধক শব্দ গঠন করে।" }
+      ],
+      "ইংরেজি ১ম পত্র": [
+        { q: "What is the synonym of 'Rapid'?", opts: ["Fast", "Slow", "Late", "Weak"], ans: 0, sol: "'Rapid' means happening quickly or fast." },
+        { q: "What is the antonym of 'Success'?", opts: ["Failure", "Victory", "Progress", "Gain"], ans: 0, sol: "The opposite of 'Success' is 'Failure'." },
+        { q: "The word 'Preserve' means:", opts: ["Protect", "Destroy", "Waste", "Damage"], ans: 0, sol: "'Preserve' means to keep safe or protect from harm." },
+        { q: "Which word means 'a person who travels'?", opts: ["Traveller", "Writer", "Baker", "Painter"], ans: 0, sol: "A person who travels from place to place is a traveller." },
+        { q: "What is the synonym of 'Important'?", opts: ["Significant", "Trivial", "Minor", "Useless"], ans: 0, sol: "'Significant' is a close synonym of 'Important'." },
+        { q: "What is the antonym of 'Modern'?", opts: ["Ancient", "Current", "Latest", "New"], ans: 0, sol: "'Ancient' is the antonym of 'Modern'." }
+      ],
+      "ইংরেজি ২য় পত্র": [
+        { q: "Plural form of 'Child' is:", opts: ["Children", "Childs", "Childrens", "Childes"], ans: 0, sol: "The plural form of 'Child' is 'Children'." },
+        { q: "Past participle of 'Write' is:", opts: ["Written", "Wrote", "Writing", "Writes"], ans: 0, sol: "The past participle form of 'write' is 'written'." },
+        { q: "He goes to school ___ foot.", opts: ["on", "by", "in", "with"], ans: 0, sol: "We say 'on foot' when walking." },
+        { q: "___ honest man is respected by all.", opts: ["An", "A", "The", "No article"], ans: 0, sol: "'Honest' begins with a vowel sound, so 'An' is used." },
+        { q: "She ___ a letter now.", opts: ["is writing", "write", "wrote", "has write"], ans: 0, sol: "'Now' indicates present continuous tense: 'is writing'." },
+        { q: "Comparative degree of 'Good' is:", opts: ["Better", "Best", "More good", "Gooder"], ans: 0, sol: "Good → Better → Best." }
+      ],
+      "গণিত": [
+        { q: "বৃত্তের ব্যাস ব্যাসার্ধের কত গুণ?", opts: ["২ গুণ", "১/২ গুণ", "৩ গুণ", "৪ গুণ"], ans: 0, sol: "বৃত্তের ব্যাস = ২ × ব্যাসার্ধ।" },
+        { q: "a² − b² এর উৎপাদক কোনটি?", opts: ["(a + b)(a − b)", "(a + b)²", "(a − b)²", "a² + b²"], ans: 0, sol: "বর্গের অন্তর সূত্র: a² − b² = (a + b)(a − b)।" },
+        { q: "সমকোণী ত্রিভুজের একটি কোণ কত ডিগ্রি?", opts: ["90°", "60°", "45°", "120°"], ans: 0, sol: "যে ত্রিভুজের একটি কোণ ৯০° (এক সমকোণ), তাকে সমকোণী ত্রিভুজ বলে।" },
+        { q: "0.5 এর ভগ্নাংশ রূপ কোনটি?", opts: ["1/2", "1/5", "5/2", "2/5"], ans: 0, sol: "0.5 = 5/10 = 1/2।" },
+        { q: "প্রথম ৫টি স্বাভাবিক সংখ্যার গড় কত?", opts: ["3", "2.5", "4", "5"], ans: 0, sol: "(1 + 2 + 3 + 4 + 5) / 5 = 15 / 5 = 3।" },
+        { q: "বর্গক্ষেত্রের প্রতিটি কোণের মান কত?", opts: ["90°", "60°", "180°", "45°"], ans: 0, sol: "বর্গক্ষেত্রের চারটি কোণের প্রতিটিই সমকোণ বা 90°।" }
+      ],
+      "তথ্য ও যোগাযোগ প্রযুক্তি": [
+        { q: "CPU এর পূর্ণরূপ কী?", opts: ["Central Processing Unit", "Central Program Utility", "Computer Processing Unit", "Control Power Unit"], ans: 0, sol: "CPU হলো Central Processing Unit।" },
+        { q: "ই-মেইলের পূর্ণরূপ কী?", opts: ["Electronic Mail", "Electric Mail", "Easy Mail", "Express Mail"], ans: 0, sol: "E-mail অর্থ Electronic Mail।" },
+        { q: "কোনটি ইনপুট ডিভাইস?", opts: ["কীবোর্ড", "প্রিন্টার", "স্পিকার", "মনিটর"], ans: 0, sol: "কীবোর্ডের মাধ্যমে কম্পিউটারে তথ্য ইনপুট দেওয়া হয়।" },
+        { q: "ডেটা বা তথ্যের ক্ষুদ্রতম একক কোনটি?", opts: ["Bit", "Byte", "KB", "MB"], ans: 0, sol: "বিট (Bit) হলো তথ্যের ক্ষুদ্রতম একক; ৮ বিটে ১ বাইট হয়।" },
+        { q: "কোনটি ওয়েব ব্রাউজার নয়?", opts: ["MS Word", "Google Chrome", "Mozilla Firefox", "Safari"], ans: 0, sol: "MS Word একটি ওয়ার্ড প্রসেসিং সফটওয়্যার, ব্রাউজার নয়।" },
+        { q: "কম্পিউটার ভাইরাস মূলত কী?", opts: ["ক্ষতিকর প্রোগ্রাম", "একটি জীবানু", "হার্ডওয়্যার যন্ত্র", "মনিটরের অংশ"], ans: 0, sol: "কম্পিউটার ভাইরাস হলো এক ধরনের ক্ষতিকর সফটওয়্যার প্রোগ্রাম।" }
+      ],
+      "ধর্ম ও নৈতিক শিক্ষা": [
+        { q: "সত্যবাদিতা মানুষকে কোথায় নিয়ে যায়?", opts: ["কল্যাণ ও মর্যাদার পথে", "বিপদের পথে", "অপমানের পথে", "ক্ষতির পথে"], ans: 0, sol: "সত্যবাদিতা মানুষকে সৎপথ, কল্যাণ ও সম্মানের দিকে পরিচালিত করে।" },
+        { q: "ক্ষমাশীলতা মানুষের কোন গুণের প্রকাশ?", opts: ["মহত্ত্ব ও উদারতার", "ক্রোধের", "হিংসার", "অহংকারের"], ans: 0, sol: "ক্ষমাশীলতা মানুষের চারিত্রিক মহত্ত্ব ও উদারতা প্রকাশ করে।" },
+        { q: "শৃঙ্খলা ও নিয়মানুবর্তিতা জীবনে কী আনে?", opts: ["সাফল্য ও ভারসাম্য", "বিশৃঙ্খলা", "অনিয়ম", "অলসতা"], ans: 0, sol: "নিয়মানুবর্তিতা ও শৃঙ্খলা জীবনকে সুসংগঠিত ও সফল করে তোলে।" },
+        { q: "পরনিন্দা ও গীবত কেন বর্জনীয়?", opts: ["সামাজিক সম্প্রীতি নষ্ট করে বলে", "সময় বাঁচায় বলে", "সুনাম বাড়ায় বলে", "জ্ঞান বাড়ায় বলে"], ans: 0, sol: "পরনিন্দা মানুষের মধ্যে বিভেদ ও অবিশ্বাস সৃষ্টি করে।" },
+        { q: "বাবা-মা ও গুরুজনের প্রতি শ্রদ্ধাশীল হওয়া কী?", opts: ["নৈতিক কর্তব্য", "ঐচ্ছিক কাজ", "অপ্রয়োজনীয় বিষয়", "বাণিজ্যিক কাজ"], ans: 0, sol: "বাবা-মা ও শিক্ষকদের সম্মান করা প্রতিটি মানুষের নৈতিক কর্তব্য।" },
+        { q: "পরিচ্ছন্নতা কিসের অংশ?", opts: ["সুস্থ জীবন ও ঈমানের অঙ্গ", "অলসতার", "বিলাসিতার", "অপচয়ের"], ans: 0, sol: "পরিচ্ছন্নতা সুস্থতা, স্বাস্থ্য ও নৈতিক শিক্ষার গুরুত্বপূর্ণ অংশ।" }
+      ]
+    };
+
+    // প্রতিটি বিষয়ে ৬টি করে বাড়তি CQ (মোট ১০ × ৬ = ৬০টি CQ)
+    const extraCqTemplates = {
+      "হিসাববিজ্ঞান": [
+        { p: "মি. তানভীর নগদ ১,০০,০০০ টাকা ও ব্যাংক জমা ৪০,০০০ টাকা নিয়ে ব্যবসায় শুরু করেন এবং মাসের শেষে ২০,০০০ টাকার পণ্য বাকিতে ক্রয় করেন।", ka: "প্রারম্ভিক মূলধনের পরিমাণ নির্ণয় করো।", kha: "প্রাথমিক জাবেদা কী?", ga: "মোট সম্পদের পরিমাণ নির্ণয় করো।", gha: "হিসাবরক্ষণে সঠিক লেনদেন শনাক্তকরণের গুরুত্ব বিশ্লেষণ করো।" },
+        { p: "'সুরমা ট্রেডার্স'-এর প্রারম্ভিক মজুদ ২০,০০০ টাকা, নিট ক্রয় ১,১০,০০০ টাকা এবং সমাপনী মজুদ ১৫,০০০ টাকা।", ka: "মোট ব্যবহারযোগ্য পণ্য কত?", kha: "সমাপনী মজুদ পণ্য কেন বাদ দেওয়া হয়?", ga: "বিক্রিত পণ্যের ব্যয় নির্ণয় করো।", gha: "বিক্রিত পণ্যের ব্যয় নির্ণয়ের সঠিকতা কীভাবে মুনাফা নির্ণয়ে প্রভাব ফেলে?" },
+        { p: "যন্ত্রপাতির ক্রয়মূল্য ৯০,০০০ টাকা এবং আনুষঙ্গিক সংস্থাপন ব্যয় ১০,০০০ টাকা। বার্ষিক অবচয়ের হার ১০%।", ka: "যন্ত্রপাতির মোট ক্রয়মূল্য কত?", kha: "সংস্থাপন ব্যয়কে কেন মূলধন ব্যয় ধরা হয়?", ga: "প্রথম বছরের অবচয় নির্ণয় করো।", gha: "অবচয় হিসাবভুক্ত না করলে আর্থিক বিবরণীতে কী প্রভাব পড়বে তা বিশ্লেষণ করো।" },
+        { p: "নগদান বইয়ের নগদ কলামের ডেবিট যোগফল ১,২০,০০০ টাকা এবং ক্রেডিট যোগফল ৮৫,০০০ টাকা।", ka: "নগদ উদ্বৃত্ত কী?", kha: "নগদ কলামে কেন ক্রেডিট জের হয় না?", ga: "নগদান বইয়ের সমাপনী নগদ জের নির্ণয় করো।", gha: "দৈনন্দিন নগদ নিয়ন্ত্রণে নগদান বইয়ের গুরুত্ব মূল্যায়ন করো।" },
+        { p: "প্রাপ্য হিসাব ৫০,০০০ টাকা ও প্রদেয় হিসাব ৩০,০০০ টাকা। প্রাপ্য হিসাবের ওপর ১০% সঞ্চিতি ধার্য করা হলো।", ka: "সঞ্চিতির পরিমাণ নির্ণয় করো।", kha: "অনাদায়ী পাওনা সঞ্চিতি কেন গঠন করা হয়?", ga: "নিট প্রাপ্য হিসাবের পরিমাণ নির্ণয় করো।", gha: "রক্ষণশীলতা নীতির আলোকে সঞ্চিতি গঠনের যৌক্তিকতা বিশ্লেষণ করো।" },
+        { p: "একটি প্রতিষ্ঠানের মোট আয় ১,৮০,০০০ টাকা এবং মোট পরিচালন ও অন্যান্য ব্যয় ১,২৫,০০০ টাকা।", ka: "নিট মুনাফা নির্ণয়ের সূত্র লেখো।", kha: "পরোক্ষ খরচ বলতে কী বোঝো?", ga: "নিট মুনাফার পরিমাণ নির্ণয় করো।", gha: "নিট মুনাফা বৃদ্ধিতে ব্যয় নিয়ন্ত্রণের ভূমিকা বিশ্লেষণ করো।" }
+      ],
+      "ব্যবসায় উদ্যোগ": [
+        { p: "রাকিব গ্রামীণ এলাকায় সৌরবিদ্যুৎ চালিত চার্জিং স্টেশন ও মোবাইল মেরামতের দোকান চালু করে স্থানীয় যুবকদের প্রশিক্ষণ দিচ্ছেন।", ka: "উদ্যোক্তা কে?", kha: "প্রশিক্ষণ কেন প্রয়োজন?", ga: "উদ্দীপকের উদ্যোগটি কীভাবে স্থানীয় সমস্যার সমাধান করছে তা ব্যাখ্যা করো।", gha: "আধুনিক প্রযুক্তিনির্ভর ক্ষুদ্র উদ্যোগের ভবিষ্যৎ সম্ভাবনা মূল্যায়ন করো।" },
+        { p: "তিনজন অংশীদার সমানভাবে পুঁজি বিনিয়োগ করে একটি খাদ্য প্রক্রিয়াজাতকরণ প্রতিষ্ঠান গড়ে তোলেন, কিন্তু লিখিত চুক্তি না থাকায় মতবিরোধ দেখা দেয়।", ka: "অংশীদারি চুক্তিপত্র কী?", kha: "লিখিত চুক্তি কেন জরুরি?", ga: "উদ্দীপকের সমস্যাটির কারণ ব্যাখ্যা করো।", gha: "ভবিষ্যতে এমন বিরোধ এড়াতে অংশীদারদের করণীয় বিশ্লেষণ করো।" },
+        { p: "একটি প্রতিষ্ঠান পণ্যের মান উন্নত রাখতে নিয়মিত ক্রেতাদের মতামত নেয় এবং পরিবেশবান্ধব প্যাকেজিং ব্যবহার করে।", ka: "বিপণন কী?", kha: "পণ্যের মান নিয়ন্ত্রণ কেন প্রয়োজন?", ga: "উদ্দীপকের প্রতিষ্ঠানটির গ্রাহক ধরে রাখার কৌশল ব্যাখ্যা করো।", gha: "ব্যবসায়ের সুনাম গঠনে ক্রেতা সন্তুষ্টির গুরুত্ব বিশ্লেষণ করো।" },
+        { p: "স্থানীয় কাঁচামাল ব্যবহার করে একটি কুটিরশিল্প প্রতিষ্ঠান গড়ে তোলা হলেও পরিবহন ও বাজারজাতকরণে ঘাটতি রয়েছে।", ka: "কুটিরশিল্প কাকে বলে?", kha: "কাঁচামালের সহজলভ্যতা কী সুবিধা দেয়?", ga: "প্রতিষ্ঠানটির বিদ্যমান সমস্যাগুলো চিহ্নিত করে ব্যাখ্যা করো।", gha: "বাজারজাতকরণ দুর্বলতা কাটিয়ে ওঠার কার্যকর উপায় বিশ্লেষণ করো।" },
+        { p: "একটি সমবায় সমিতির সদস্যরা সাপ্তাহিক সঞ্চয় জমিয়ে কৃষি যন্ত্রপাতি ক্রয় করে সদস্যদের মাঝে ভাড়া দেন।", ka: "সমবায় কী?", kha: "সঞ্চয় প্রবণতা কেন গুরুত্বপূর্ণ?", ga: "উদ্দীপকের সমবায় সমিতির কার্যক্রম ব্যাখ্যা করো।", gha: "কৃষকদের অর্থনৈতিক উন্নয়নে সমবায় সমিতির ভূমিকা মূল্যায়ন করো।" },
+        { p: "নতুন পণ্য চালুর আগে জনাব তাসনিম বাজার জরিপ ও প্রতিযোগীদের পণ্যের দাম যাচাই করেন।", ka: "বাজার জরিপ কী?", kha: "প্রতিযোগিতা বিশ্লেষণ কেন প্রয়োজন?", ga: "উদ্দীপকে তাসনিমের গৃহীত পদক্ষেপের তাৎপর্য ব্যাখ্যা করো।", gha: "ব্যবসায়িক ঝুঁকি কমাতে পূর্বপরিকল্পনার গুরুত্ব বিশ্লেষণ করো।" }
+      ],
+      "ফিন্যান্স ও ব্যাংকিং": [
+        { p: "মি. আরিফ ১০% চক্রবৃদ্ধি সুদে ৩০,০০০ টাকা ৩ বছরের জন্য একটি ব্যাংকে জমা রাখলেন।", ka: "চক্রবৃদ্ধি সুদ কী?", kha: "বার্ষিক চক্রবৃদ্ধি ও মাসিক চক্রবৃদ্ধির পার্থক্য লেখো।", ga: "৩ বছর পরের ভবিষ্যৎ মূল্য নির্ণয় করো।", gha: "সঞ্চয়কারীর জন্য চক্রবৃদ্ধি সুদের সুফল বিশ্লেষণ করো।" },
+        { p: "একটি প্রকল্পে প্রাথমিক বিনিয়োগ ১,২০,০০০ টাকা এবং বার্ষিক নগদ আন্তঃপ্রবাহ ৪০,০০০ টাকা।", ka: "পে-ব্যাক পিরিয়ড কী?", kha: "নগদ প্রবাহ কেন গুরুত্বপূর্ণ?", ga: "প্রকল্পটির পে-ব্যাক পিরিয়ড নির্ণয় করো।", gha: "বিনিয়োগ সিদ্ধান্তে পে-ব্যাক পিরিয়ড পদ্ধতির সীমাবদ্ধতা বিশ্লেষণ করো।" },
+        { p: "একটি বাণিজ্যিক ব্যাংক আমানতকারীদের কাছ থেকে ৮% সুদে অর্থ নিয়ে ব্যবসায়ে ১২% সুদে ঋণ দেয়।", ka: "ব্যাংকের ঋণ কী?", kha: "সুদের ব্যবধান বা স্প্রেড কী?", ga: "ব্যাংকটির মুনাফা অর্জনের প্রক্রিয়া ব্যাখ্যা করো।", gha: "তারল্য বজায় রেখে ঋণ প্রদানে ব্যাংকের সতর্কতা বিশ্লেষণ করো।" },
+        { p: "মি. নাহিদ সঞ্চয় হিসাব ও চলতি হিসাবের মধ্যে পার্থক্য জানার জন্য ব্যাংকে যোগাযোগ করেন।", ka: "চলতি হিসাব কী?", kha: "সঞ্চয় হিসাবে কেন সুদ দেওয়া হয়?", ga: "সঞ্চয় হিসাব ও চলতি হিসাবের বৈশিষ্ট্য তুলনা করো।", gha: "ব্যবসায়িক লেনদেনে কোন হিসাবটি বেশি উপযোগী তা বিশ্লেষণ করো।" },
+        { p: "একটি প্রতিষ্ঠানের প্রত্যাশিত আয়ের হার ১৪% হলেও বাজার অস্থিরতার কারণে প্রকৃত আয় কম হতে পারে।", ka: "প্রত্যাশিত আয় কী?", kha: "ঝুঁকি ও আয়ের সম্পর্ক কী?", ga: "উদ্দীপকের প্রতিষ্ঠানের ঝুঁকির উৎস ব্যাখ্যা করো।", gha: "ঝুঁকি হ্রাসে পোর্টফোলিও বহুমুখীকরণের গুরুত্ব বিশ্লেষণ করো।" },
+        { q: "", p: "একজন বিনিয়োগকারী শেয়ার বাজারে বিনিয়োগের আগে কোম্পানির আর্থিক অবস্থা ও লভ্যাংশের ইতিহাস পর্যালোচনা করেন।", ka: "লভ্যাংশ কী?", kha: "বিনিয়োগের পূর্বে বিশ্লেষণ কেন জরুরি?", ga: "বিনিয়োগকারীর সিদ্ধান্ত গ্রহণের ধাপগুলো ব্যাখ্যা করো।", gha: "সচেতন বিনিয়োগ কীভাবে আর্থিক ক্ষতি কমাতে সাহায্য করে তা মূল্যায়ন করো।" }
+      ],
+      "বাংলা ১ম পত্র": [
+        { p: "গ্রামে দরিদ্র মানুষের প্রতি সহানুভূতিশীল এক ব্যক্তি বিপদের দিনে সবার পাশে দাঁড়ান, অথচ সামর্থ্যবান অনেকে উদাসীন থাকেন।", ka: "সহানুভূতি বলতে কী বোঝো?", kha: "সামাজিক দায়িত্ববোধ কেন প্রয়োজন?", ga: "উদ্দীপকের সহানুভূতিশীল চরিত্রের সাথে পাঠ্যবইয়ের মানবিক চেতনার সম্পর্ক ব্যাখ্যা করো।", gha: "উদাসীনতা ও মানবিকতার দ্বন্দ্ব উদ্দীপকের আলোকে মূল্যায়ন করো।" },
+        { p: "একজন শিক্ষার্থী কেবল পরীক্ষার নম্বরের জন্য মুখস্থ করে, কিন্তু বই পড়ে নতুন চিন্তা বা আনন্দ খুঁজে পায় না।", ka: "'বই পড়া' প্রবন্ধের মূল উদ্দেশ্য কী?", kha: "যান্ত্রিক পড়াশোনার সীমাবদ্ধতা লেখো।", ga: "উদ্দীপকের শিক্ষার্থীর দৃষ্টিভঙ্গির সাথে প্রবন্ধের ভাবনার তুলনা করো।", gha: "সৃজনশীল ও আনন্দময় পাঠাভ্যাস গড়ে তোলার প্রয়োজনীয়তা বিশ্লেষণ করো।" },
+        { p: "বর্ষার আগমনে খাল-বিল ভরে ওঠে এবং প্রকৃতি নতুন সাজে সেজে ওঠে; গ্রামীণ জীবনে আসে নতুন স্পন্দন।", ka: "বর্ষার প্রকৃতি কীভাবে গ্রামীণ জীবনকে প্রভাবিত করে?", kha: "প্রকৃতি ও মানবমনের সম্পর্ক লেখো।", ga: "উদ্দীপকের প্রকৃতিচিত্রণের সাথে বর্ষা বিষয়ক কবিতার সাদৃশ্য ব্যাখ্যা করো।", gha: "প্রকৃতির বর্ণনায় কবিদের সংবেদনশীলতা মূল্যায়ন করো।" },
+        { p: "মুক্তিযুদ্ধের সময় সাধারণ মানুষ নিজের জীবনের ঝুঁকি নিয়ে মুক্তিযোদ্ধাদের আশ্রয় ও তথ্য দিয়ে সহায়তা করেন।", ka: "মুক্তিযুদ্ধে সাধারণ মানুষের অবদান কী ছিল?", kha: "দেশপ্রেম বলতে কী বোঝো?", ga: "উদ্দীপকের ঘটনার সাথে মুক্তিযুদ্ধভিত্তিক রচনার চেতনার সম্পর্ক ব্যাখ্যা করো।", gha: "স্বাধীনতা অর্জনে গণমানুষের ঐক্যের তাৎপর্য বিশ্লেষণ করো।" },
+        { p: "অন্ধবিশ্বাস ও কুসংস্কারের বিরুদ্ধে দাঁড়িয়ে যুক্তিবাদী মানুষ সমাজে সচেতনতা ছড়িয়ে দেন।", ka: "কুসংস্কার কী?", kha: "যুক্তিবাদী দৃষ্টিভঙ্গি কেন প্রয়োজন?", ga: "উদ্দীপকের চেতনার সাথে 'বহিপীর' নাটকের দ্বন্দ্ব ব্যাখ্যা করো।", gha: "সামাজিক অগ্রগতিতে অন্ধবিশ্বাস দূরীকরণের গুরুত্ব মূল্যায়ন করো।" },
+        { p: "জন্ম-মৃত্যু ও পার্থিব সীমাবদ্ধতার মাঝেও মানুষ তার কর্ম ও মানবিক গুণের মাধ্যমে স্মরণীয় হয়ে থাকে।", ka: "কর্মের মাধ্যমে অমরত্ব বলতে কী বোঝো?", kha: "জীবনকে সার্থক করার উপায় লেখো।", ga: "উদ্দীপকের ভাবনার সাথে পাঠ্য কবিতার ভাবগত যোগসূত্র ব্যাখ্যা করো।", gha: "মানবিক কর্মের মাধ্যমে স্মরণীয় হওয়ার দিকটি মূল্যায়ন করো।" }
+      ],
+      "বাংলা ২য় পত্র": [
+        { p: "শুদ্ধ বানান ও যথাযথ শব্দচয়ন লেখার মান উন্নত করে। অনেক সময় বানান ভুলের কারণে শব্দের অর্থ বদলে যায়।", ka: "বানান শুদ্ধতা কেন প্রয়োজন?", kha: "তৎসম ও তদ্ভব শব্দের পার্থক্য লেখো।", ga: "উদ্দীপকের আলোকে সঠিক শব্দচয়নের গুরুত্ব ব্যাখ্যা করো।", gha: "প্রমিত বাংলা বানান ও শব্দ ব্যবহারের চর্চা কীভাবে ভাষাগত দক্ষতা বাড়ায় তা বিশ্লেষণ করো।" },
+        { p: "বাক্যে সঠিক স্থানে কমা, সেমিকোলন বা প্রশ্নবোধক চিহ্ন ব্যবহার করলে অর্থ স্পষ্ট হয়।", ka: "যতিচিহ্ন কাকে বলে?", kha: "কমা ও দাড়ির ব্যবহারগত পার্থক্য লেখো।", ga: "উদ্দীপকের আলোকে যতিচিহ্নের প্রয়োজনীয়তা ব্যাখ্যা করো।", gha: "লেখার বোধগম্যতা রক্ষায় যতিচিহ্নের ভূমিকা মূল্যায়ন করো।" },
+        { p: "একই শব্দের বিভিন্ন প্রয়োগ ও সমার্থক শব্দ জানা থাকলে রচনা সমৃদ্ধ হয়।", ka: "সমার্থক শব্দ কী?", kha: "বিপরীত শব্দ জানার উপকারিতা লেখো।", ga: "শব্দভাণ্ডার সমৃদ্ধ করার উপায়গুলো ব্যাখ্যা করো।", gha: "সৃজনশীল ও প্রাঞ্জল লেখায় সমার্থক শব্দের ব্যবহার বিশ্লেষণ করো।" },
+        { p: "ক্রিয়ার কাল অনুযায়ী বাক্যের অর্থ পরিবর্তিত হয়; অতীত, বর্তমান ও ভবিষ্যৎ কাল ভাব প্রকাশে সাহায্য করে।", ka: "ক্রিয়ার কাল কী?", kha: "সাধারণ বর্তমান কালের বৈশিষ্ট্য লেখো।", ga: "কালের সঠিক ব্যবহার কীভাবে বাক্যকে স্পষ্ট করে তা ব্যাখ্যা করো।", gha: "সময় ও ঘটনা প্রকাশে ক্রিয়ার কালের যথার্থতা মূল্যায়ন করো।" },
+        { p: "উপসর্গ ও প্রত্যয় যুক্ত হয়ে নতুন শব্দ গঠিত হয় এবং ভাষার শব্দভাণ্ডার বৃদ্ধি পায়।", ka: "প্রত্যয় কী?", kha: "উপসর্গ ও প্রত্যয়ের মধ্যে পার্থক্য লেখো।", ga: "নতুন শব্দ গঠনে উপসর্গের ভূমিকা ব্যাখ্যা করো।", gha: "শব্দগঠন প্রক্রিয়া বোঝার মাধ্যমে ভাষার সঠিক প্রয়োগ নিশ্চিত করার উপায় বিশ্লেষণ করো।" },
+        { p: "প্রতিবেদন বা চিঠি লেখার সময় বিষয়বস্তুর ধারাবাহিকতা, স্পষ্টতা ও মার্জিত ভাষা বজায় রাখা জরুরি।", ka: "প্রতিবেদন কী?", kha: "আবেদনপত্রে মার্জিত ভাষা কেন প্রয়োজন?", ga: "একটি আদর্শ প্রতিবেদন বা চিঠির প্রধান বৈশিষ্ট্য ব্যাখ্যা করো।", gha: "প্রাতিষ্ঠানিক যোগাযোগে নির্ভুল ও সংক্ষিপ্ত লেখার গুরুত্ব মূল্যায়ন করো।" }
+      ],
+      "ইংরেজি ১ম পত্র": [
+        { p: "Good health is the key to happiness and productivity. Balanced diet, regular exercise, and adequate sleep keep us fit.", ka: "What is the key to happiness mentioned in the passage?", kha: "Why is regular exercise important?", ga: "How can we maintain good health according to the passage?", gha: "Assess the impact of healthy habits on a student's academic life." },
+        { p: "Time and tide wait for none. Students who value time properly can achieve success in their studies and future life.", ka: "What does the proverb 'Time and tide wait for none' mean?", kha: "Why should students make a daily routine?", ga: "How does proper time management help in exam preparation?", gha: "Evaluate the consequences of wasting valuable time." },
+        { p: "Digital technology has connected people around the world, making information and communication faster than ever.", ka: "How has digital technology changed communication?", kha: "Mention one benefit of online learning.", ga: "Explain how technology supports modern education.", gha: "Discuss why responsible use of digital devices is essential." },
+        { p: "Trees are our best friends. They give us oxygen, shade, and timber, and protect the soil from erosion.", ka: "Why are trees called our best friends?", kha: "How do trees prevent soil erosion?", ga: "Explain the role of trees in maintaining ecological balance.", gha: "Evaluate the importance of tree plantation campaigns." },
+        { p: "Honesty and perseverance help a person overcome challenges and earn lifelong respect in society.", ka: "What qualities help overcome challenges?", kha: "Why is honesty important in daily life?", ga: "How does perseverance lead to success?", gha: "Judge the value of moral character over material wealth." },
+        { p: "Cleanliness prevents many diseases and keeps our home, school, and surroundings healthy.", ka: "What does cleanliness prevent?", kha: "Why should we keep our surroundings clean?", ga: "How can students promote cleanliness in school?", gha: "Evaluate cleanliness as a vital part of healthy living." }
+      ],
+      "ইংরেজি ২য় পত্র": [
+        { p: "Complete the sentences with right forms of verbs: (a) He usually ___ (get) up early. (b) We ___ (finish) the work yesterday. (c) They ___ (play) now.", ka: "Fill in blank (a) with the correct verb form.", kha: "Why is past tense used in sentence (b)?", ga: "Identify the tense of sentence (c).", gha: "Explain how time markers help choose the right form of verb." },
+        { p: "Use appropriate prepositions: (a) The book is ___ the table. (b) She is good ___ English. (c) Divide the mangoes ___ the boys.", ka: "Complete (a) with a suitable preposition.", kha: "Why is 'between' different from 'among'?", ga: "Explain the use of preposition in (b).", gha: "Show how prepositions clarify spatial and logical relationships." },
+        { p: "Change the sentences as directed: (a) Dhaka is a big city. (Negative) (b) How nice the bird is! (Assertive)", ka: "Transform (a) into a negative sentence without changing meaning.", kha: "What is an exclamatory sentence?", ga: "Convert (b) into an assertive sentence.", gha: "Explain why meaning preservation matters during sentence transformation." },
+        { p: "Fill in the blanks with suitable articles: (a) He is ___ university student. (b) ___ sun rises in the east. (c) I saw ___ bird.", ka: "Why is 'a' used before 'university'?", kha: "When is 'the' used before a noun?", ga: "Complete (b) and (c) with proper articles.", gha: "Analyze the difference between definite and indefinite articles." },
+        { p: "Rewrite using correct punctuation and capitalization: rahim said to karim where are you going now", ka: "Which words need capital letters in the sentence?", kha: "Why are quotation marks used in direct speech?", ga: "Rewrite the sentence with proper punctuation.", gha: "Explain how punctuation improves readability in English writing." },
+        { p: "Combine or complete the conditional sentences: (a) If it rains, I ___. (b) If you read attentively, you ___.", ka: "Complete sentence (a) logically.", kha: "What is a first conditional sentence?", ga: "Complete sentence (b) with appropriate verb form.", gha: "Explain cause-and-effect structure in conditional sentences." }
+      ],
+      "গণিত": [
+        { p: "একটি আয়তাকার জমির দৈর্ঘ্য ২৪ মিটার এবং প্রস্থ ১৫ মিটার।", ka: "আয়তাকার ক্ষেত্রের ক্ষেত্রফল নির্ণয়ের সূত্র লেখো।", kha: "পরিসীমা ও ক্ষেত্রফলের পার্থক্য লেখো।", ga: "জমিটির ক্ষেত্রফল ও পরিসীমা নির্ণয় করো।", gha: "জমিটির চারদিকে বেড়া দিতে খরচ নির্ণয়ে পরিসীমার ভূমিকা ব্যাখ্যা করো।" },
+        { p: "একটি পণ্যের ক্রয়মূল্য ৫০০ টাকা এবং বিক্রয়মূল্য ৫৭৫ টাকা।", ka: "লাভ বা ক্ষতির পরিমাণ নির্ণয় করো।", kha: "শতকরা হার নির্ণয়ে ক্রয়মূল্য কেন ভিত্তি হয়?", ga: "শতকরা লাভের হার নির্ণয় করো।", gha: "ব্যবসায়িক হিসাবনিকাশে শতকরা লাভ নির্ণয়ের গুরুত্ব বিশ্লেষণ করো।" },
+        { p: "a + b = 7 এবং ab = 12 হলে বীজগাণিতিক রাশির মান নির্ণয় করতে হবে।", ka: "a² + b² এর সূত্রটি লেখো।", kha: "a² + b² এর মান নির্ণয় করো।", ga: "(a − b)² এর মান নির্ণয় করো।", gha: "মান নির্ণয়ের ধাপগুলো সংক্ষেপে ব্যাখ্যা করো।" },
+        { p: "একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে পরিমাপ নির্ণয় করতে হবে (π ≈ 22/7)।", ka: "বৃত্তের পরিধি নির্ণয়ের সূত্র লেখো।", kha: "ব্যাস ও ব্যাসার্ধের সম্পর্ক কী?", ga: "বৃত্তটির পরিধি নির্ণয় করো।", gha: "বৃত্তের ক্ষেত্রফল ও পরিধির ধারণা ব্যবহারিক কাজে কীভাবে লাগে তা ব্যাখ্যা করো।" },
+        { p: "একটি শ্রেণির ১০ জন শিক্ষার্থীর গণিতে প্রাপ্ত নম্বর হলো: 12, 15, 18, 20, 14, 16, 15, 19, 13, 17।", ka: "গড় নির্ণয়ের সূত্র লেখো।", kha: "উপাত্তের পরিসর নির্ণয় করো।", ga: "নম্বরগুলোর গড় নির্ণয় করো।", gha: "শ্রেণির সার্বিক অবস্থান বুঝতে গড়ের ব্যবহার মূল্যায়ন করো।" },
+        { p: "একটি সমীকরণ 2x + 6 = 18 দেওয়া আছে।", ka: "একঘাত সমীকরণ কাকে বলে?", kha: "উভয় পক্ষ থেকে 6 বিয়োগ করলে কী পাওয়া যায়?", ga: "সমীকরণটি সমাধান করে x এর মান নির্ণয় করো।", gha: "বাস্তব সমস্যার সমাধানে সমীকরণ গঠনের গুরুত্ব ব্যাখ্যা করো।" }
+      ],
+      "তথ্য ও যোগাযোগ প্রযুক্তি": [
+        { p: "একটি বিদ্যালয়ে কম্পিউটার ল্যাব স্থাপন করা হয়েছে যেখানে শিক্ষার্থীরা ইন্টারনেট ব্যবহার করে গবেষণা ও পাঠ্যবই ডাউনলোড করতে পারে।", ka: "ইন্টারনেট কী?", kha: "শিক্ষায় ইন্টারনেটের একটি ইতিবাচক দিক লেখো।", ga: "বিদ্যালয়ের ল্যাব শিক্ষার্থীদের কীভাবে সহায়তা করছে তা ব্যাখ্যা করো।", gha: "সাইবার নিরাপত্তা বজায় রেখে ল্যাব ব্যবহারের নিয়মাবলি বিশ্লেষণ করো।" },
+        { p: "রিয়া তাঁর ব্যক্তিগত তথ্য ও পাসওয়ার্ড অপরিচিত লিংকে শেয়ার করার ফলে অ্যাকাউন্ট ঝুঁকিতে পড়ে।", ka: "পাসওয়ার্ড কী?", kha: "শক্তিশালী পাসওয়ার্ডের দুটি বৈশিষ্ট্য লেখো।", ga: "রিয়ার অ্যাকাউন্ট ঝুঁকিতে পড়ার কারণ ব্যাখ্যা করো।", gha: "ব্যক্তিগত তথ্য সুরক্ষায় সচেতনতার গুরুত্ব মূল্যায়ন করো।" },
+        { p: "একজন ব্যবসায়ী হিসাব ও পণ্যের তালিকা সংরক্ষণে স্প্রেডশিট সফটওয়্যার ব্যবহার করেন।", ka: "স্প্রেডশিট কী?", kha: "কলাম ও রো বলতে কী বোঝো?", ga: "ব্যবসায়িক হিসাব সংরক্ষণে স্প্রেডশিটের সুবিধা ব্যাখ্যা করো।", gha: "দ্রুত ও নির্ভুল হিসাব বিশ্লেষণে স্প্রেডশিটের ভূমিকা বিশ্লেষণ করো।" },
+        { p: "ডিজিটাল পদ্ধতিতে নাগরিক সেবা ও সরকারি তথ্য সহজে পাওয়া যাচ্ছে।", ka: "ই-গভর্ন্যান্স কী?", kha: "ডিজিটাল সেবায় সময় বাঁচে কেন?", ga: "নাগরিক সেবায় ডিজিটাল ব্যবস্থার প্রভাব ব্যাখ্যা করো।", gha: "সব স্তরে ডিজিটাল সেবার সুফল পৌঁছে দেওয়ার উপায় বিশ্লেষণ করো।" },
+        { p: "মাল্টিমিডিয়া শ্রেণিকক্ষে অডিও, ভিডিও ও স্লাইডের মাধ্যমে পাঠ উপস্থাপন করা হয়।", ka: "মাল্টিমিডিয়া কী?", kha: "মাল্টিমিডিয়ার মাধ্যমগুলো কী কী?", ga: "শিক্ষার্থীদের মনোযোগ ধরে রাখতে মাল্টিমিডিয়া কীভাবে সাহায্য করে তা ব্যাখ্যা করো।", gha: "প্রচলিত পাঠদানের সাথে মাল্টিমিডিয়া পাঠদানের তুলনামূলক মূল্যায়ন করো।" },
+        { q: "", p: "নিয়মিত গুরুত্বপূর্ণ ফাইলের ব্যাকআপ রাখা হলে ডিভাইস নষ্ট হলেও তথ্য হারানোর ঝুঁকি থাকে না।", ka: "ব্যাকআপ কী?", kha: "ক্লাউড স্টোরেজ কেন সুবিধাজনক?", ga: "তথ্য সুরক্ষায় ব্যাকআপ রাখার প্রয়োজনীয়তা ব্যাখ্যা করো।", gha: "তথ্য হারানো প্রতিরোধে বহুমুখী সংরক্ষণের গুরুত্ব বিশ্লেষণ করো।" }
+      ],
+      "ধর্ম ও নৈতিক শিক্ষা": [
+        { p: "করিম সাহেব ব্যবসায়িক লেনদেনে কখনো ওজনে কম দেন না এবং পণ্যের প্রকৃত গুণগত মান গ্রাহককে জানান।", ka: "সততা কী?", kha: "ওজনে কম দেওয়া কেন অনুচিত?", ga: "করিম সাহেবের আচরণে কোন নৈতিক গুণ প্রকাশ পেয়েছে তা ব্যাখ্যা করো।", gha: "ব্যবসায়িক সাফল্য ও সামাজিক আস্থা অর্জনে সততার গুরুত্ব মূল্যায়ন করো।" },
+        { p: "প্রতিবেশীর বিপদে এগিয়ে আসা এবং অসুস্থ ব্যক্তির সেবা করাকে সমাজে উত্তম কাজ হিসেবে দেখা হয়।", ka: "সেবা বা পরোপকার কী?", kha: "পরোপকারের ফলে সমাজে কী সৃষ্টি হয়?", ga: "উদ্দীপকের কর্মকাণ্ডের সামাজিক তাৎপর্য ব্যাখ্যা করো।", gha: "মানবিক মূল্যবোধ বিকাশে পারস্পরিক সহযোগিতার ভূমিকা বিশ্লেষণ করো।" },
+        { p: "ভিন্ন মত বা বিশ্বাসের মানুষের প্রতি শ্রদ্ধাশীল থেকে শান্তিপূর্ণ সহাবস্থান বজায় রাখা প্রয়োজন।", ka: "সহনশীলতা কী?", kha: "ধর্মীয় সম্প্রীতি কেন জরুরি?", ga: "উদ্দীপকের আলোকে শান্তিপূর্ণ সমাজ গঠনের উপায় ব্যাখ্যা করো।", gha: "সামাজিক স্থিতিশীলতায় সহনশীলতার গুরুত্ব মূল্যায়ন করো।" },
+        { p: "কাজের প্রতি নিষ্ঠা ও সময়মতো দায়িত্ব পালন মানুষকে বিশ্বস্ত করে তোলে।", ka: "দায়িত্ববোধ কী?", kha: "সময়মতো কাজ শেষ করার উপকারিতা লেখো।", ga: "দায়িত্বশীল আচরণ কীভাবে আস্থা তৈরি করে তা ব্যাখ্যা করো।", gha: "ব্যক্তিগত ও সামাজিক উন্নয়নে দায়িত্ববোধের ভূমিকা বিশ্লেষণ করো।" },
+        { p: "অপচয় না করে সম্পদের সঠিক ব্যবহার করা একটি গুরুত্বপূর্ণ নৈতিক শিক্ষা।", ka: "মিতব্যয়িতা কী?", kha: "মিতব্যয়িতা ও কৃপণতার পার্থক্য লেখো।", ga: "সম্পদ সংরক্ষণে মিতব্যয়িতার প্রভাব ব্যাখ্যা করো।", gha: "পরিবার ও সমাজের কল্যাণে মিতব্যয়িতার প্রয়োজনীয়তা মূল্যায়ন করো।" },
+        { p: "অন্যায় ও দুর্নীতি থেকে দূরে থেকে ন্যায়ের পক্ষে অবস্থান নেওয়া সাহসিকতার পরিচয়।", ka: "ন্যায়পরায়ণতা কী?", kha: "অন্যায়ের প্রতিবাদ কেন প্রয়োজন?", ga: "ন্যায়পরায়ণ আচরণের সামাজিক প্রভাব ব্যাখ্যা করো।", gha: "সৎ ও ন্যায়ভিত্তিক সমাজ গঠনে নৈতিক শিক্ষার ভূমিকা মূল্যায়ন করো।" }
+      ]
+    };
+
+    const generatedExtraMcqs = [];
+    const generatedExtraCqs = [];
+
+    subjectOrder.forEach((subj, sIdx) => {
+      const mcqList = extraMcqTemplates[subj] || [];
+      mcqList.forEach((item, idx) => {
+        const board = boards[(sIdx + idx) % boards.length];
+        const year = years[(sIdx + idx) % years.length];
+        generatedExtraMcqs.push({
+          id: `mcq-extra-${sIdx + 1}-${idx + 1}`,
+          subject: subj,
+          board,
+          year,
+          type: "MCQ",
+          question: item.q,
+          options: item.opts,
+          answerIndex: item.ans,
+          solution: item.sol
+        });
+      });
+
+      const cqList = extraCqTemplates[subj] || [];
+      cqList.forEach((item, idx) => {
+        const board = boards[(sIdx + idx + 2) % boards.length];
+        const year = years[(sIdx + idx + 2) % years.length];
+        generatedExtraCqs.push({
+          id: `cq-extra-${sIdx + 1}-${idx + 1}`,
+          subject: subj,
+          board,
+          year,
+          type: "CQ",
+          passage: item.p,
+          parts: {
+            ka: item.ka,
+            kha: item.kha,
+            ga: item.ga,
+            gha: item.gha
+          },
+          solution: `<strong>সমাধান নির্দেশিকা:</strong> উদ্দীপকের তথ্য ও পাঠ্যবইয়ের মূল ধারণা অনুযায়ী ক, খ, গ ও ঘ অংশের উত্তর গুছিয়ে লিখুন।`
+        });
+      });
+    });
+
+    // মোট: ৩০ ভিত্তি MCQ + ৬০ বাড়তি MCQ = ৯০ MCQ এবং ১২ ভিত্তি CQ + ৬০ বাড়তি CQ = ৭২ CQ
+    const questions = [
+      ...baseQuestions,
+      ...generatedExtraMcqs,
+      ...generatedExtraCqs
+    ];
+
+    const DEFAULT_SECONDS = 10 * 60;
+    let remainingSeconds = DEFAULT_SECONDS;
+    let timerInterval = null;
+    let practiceActive = false;
+    let practiceSubmitted = false;
+
+    const userAnswers = {};
+    const openSolutions = {};
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(remainingSeconds);
+    }
+
+    function startPractice() {
+      resetAttempt(false);
+      practiceActive = true;
+      practiceSubmitted = false;
+      remainingSeconds = DEFAULT_SECONDS;
+      updateTimerUI();
+
+      document.getElementById("modeLabel").textContent = "প্র্যাকটিস চলছে...";
+      document.getElementById("modeDesc").textContent =
+        "MCQ অপশনগুলো বেছে নিন এবং যেকোনো সময় 'উত্তর জমা দিন' চাপুন।";
+      document.getElementById("startPracticeBtn").style.display = "none";
+      document.getElementById("submitPracticeBtn").style.display = "inline-block";
+      document.getElementById("exitPracticeBtn").style.display = "inline-block";
+      document.getElementById("practiceSummary").classList.remove("show");
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          updateTimerUI();
+          finishPractice();
+        }
+      }, 1000);
+
+      renderQuestions();
+    }
+
+    function finishPractice() {
+      clearInterval(timerInterval);
+      practiceActive = false;
+      practiceSubmitted = true;
+
+      document.getElementById("modeLabel").textContent = "প্র্যাকটিস ফলাফল";
+      document.getElementById("startPracticeBtn").style.display = "inline-block";
+      document.getElementById("startPracticeBtn").textContent = "আবার প্র্যাকটিস করুন";
+      document.getElementById("submitPracticeBtn").style.display = "none";
+
+      const visibleMcqs = getFilteredQuestions().filter((q) => q.type === "MCQ");
+      const total = visibleMcqs.length;
+      const correct = visibleMcqs.filter((q) => userAnswers[q.id] === q.answerIndex).length;
+      const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const summaryEl = document.getElementById("practiceSummary");
+      summaryEl.innerHTML = `
+        <strong>ফলাফল:</strong> ${total}টি MCQ-এর মধ্যে <strong>${correct}টি</strong> সঠিক হয়েছে (<strong>${percent}%</strong>)।
+      `;
+      summaryEl.classList.add("show");
+
+      renderQuestions();
+    }
+
+    function exitPractice() {
+      clearInterval(timerInterval);
+      practiceActive = false;
+      practiceSubmitted = false;
+      remainingSeconds = DEFAULT_SECONDS;
+      updateTimerUI();
+
+      document.getElementById("modeLabel").textContent = "অনুশীলন মোড";
+      document.getElementById("modeDesc").textContent =
+        "ফিল্টার থেকে পছন্দের বিষয়, বোর্ড, সাল বা ধরন বেছে নিয়ে ১০ মিনিটের প্র্যাকটিস শুরু করুন।";
+      document.getElementById("startPracticeBtn").style.display = "inline-block";
+      document.getElementById("startPracticeBtn").textContent = "প্র্যাকটিস শুরু করুন";
+      document.getElementById("submitPracticeBtn").style.display = "none";
+      document.getElementById("exitPracticeBtn").style.display = "none";
+      document.getElementById("practiceSummary").classList.remove("show");
+
+      renderQuestions();
+    }
+
+    function selectOption(questionId, optionIndex) {
+      if (practiceSubmitted) return;
+      userAnswers[questionId] = optionIndex;
+      renderQuestions();
+    }
+
+    function toggleSolution(questionId) {
+      openSolutions[questionId] = !openSolutions[questionId];
+      renderQuestions();
+    }
+
+    function clearFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("boardFilter").value = "";
+      document.getElementById("yearFilter").value = "";
+      document.getElementById("subjectFilter").value = "";
+      document.getElementById("typeFilter").value = "";
+      renderQuestions();
+    }
+
+    function resetAttempt(shouldRender = true) {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      Object.keys(openSolutions).forEach((k) => delete openSolutions[k]);
+      document.getElementById("practiceSummary").classList.remove("show");
+      if (shouldRender) renderQuestions();
+    }
+
+    function updateActiveFilterPills() {
+      const board = document.getElementById("boardFilter").value;
+      const year = document.getElementById("yearFilter").value;
+      const subject = document.getElementById("subjectFilter").value;
+      const typeFilter = document.getElementById("typeFilter").value;
+
+      document.getElementById("activeFilterPills").innerHTML = [
+        `<span class="pill pill-board">বোর্ড: ${board || "সব"}</span>`,
+        `<span class="pill pill-year">সাল: ${year || "সব"}</span>`,
+        `<span class="pill pill-subject">বিষয়: ${subject || "সব"}</span>`,
+        `<span class="pill pill-type">ধরন: ${typeFilter || "সব"}</span>`
+      ].join("");
+    }
+
+    function getFilteredQuestions() {
+      const searchText = document.getElementById("searchInput").value.trim().toLowerCase();
+      const board = document.getElementById("boardFilter").value;
+      const year = document.getElementById("yearFilter").value;
+      const subject = document.getElementById("subjectFilter").value;
+      const typeFilter = document.getElementById("typeFilter").value;
+
+      return questions.filter((q) => {
+        const searchBlob = [
+          q.question || "",
+          q.passage || "",
+          q.board || "",
+          q.subject || "",
+          String(q.year || ""),
+          q.parts ? Object.values(q.parts).join(" ") : ""
+        ].join(" ").toLowerCase();
+
+        return (
+          (!searchText || searchBlob.includes(searchText)) &&
+          (!board || q.board === board) &&
+          (!year || String(q.year) === year) &&
+          (!subject || q.subject === subject) &&
+          (!typeFilter || q.type === typeFilter)
+        );
+      });
+    }
+
+    function renderSingleCard(q, index) {
+      const labels = ["ক", "খ", "গ", "ঘ"];
+      const isSolOpen = Boolean(openSolutions[q.id]);
+      const metaHtml = `
+        <div class="meta-row">
+          <span class="pill pill-board">বোর্ড: ${q.board}</span>
+          <span class="pill pill-year">সাল: ${q.year}</span>
+          <span class="pill pill-subject">বিষয়: ${q.subject}</span>
+          <span class="pill pill-type">${q.type}</span>
+        </div>
+      `;
+
+      if (q.type === "CQ") {
+        const labelMap = { ka: "ক", kha: "খ", ga: "গ", gha: "ঘ" };
+        const partsHtml = Object.entries(q.parts || {})
+          .map(([key, val]) => `<div class="cq-part"><strong>${labelMap[key] || key}.</strong> ${val}</div>`)
+          .join("");
+
+        return `
+          <div class="card">
+            ${metaHtml}
+            <div class="passage">${q.passage}</div>
+            ${partsHtml}
+            <div class="card-actions">
+              <button type="button" onclick="toggleSolution('${q.id}')">
+                ${isSolOpen ? "সমাধান লুকান" : "সমাধান দেখুন"}
+              </button>
+            </div>
+            <div class="solution-box ${isSolOpen ? "open" : ""}">${q.solution}</div>
+          </div>
+        `;
+      }
+
+      const picked = userAnswers[q.id];
+      const hasPicked = picked !== undefined;
+      const showGrading = !practiceActive || practiceSubmitted;
+      const isCorrect = hasPicked && picked === q.answerIndex;
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = "option-btn";
+        if (practiceActive && !practiceSubmitted) {
+          if (idx === picked) cls += " picked";
+        } else if (showGrading && hasPicked) {
+          if (idx === q.answerIndex) cls += " correct";
+          else if (idx === picked) cls += " wrong";
+        }
+        return `
+          <li>
+            <button type="button" class="${cls}" onclick="selectOption('${q.id}', ${idx})">
+              ${labels[idx] || idx + 1}) ${opt}
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      const feedbackHtml = (showGrading && hasPicked)
+        ? `<span class="feedback ${isCorrect ? "correct" : "wrong"}">
+            ${isCorrect ? "সঠিক উত্তর!" : `ভুল উত্তর — সঠিকটি: ${labels[q.answerIndex]}) ${q.options[q.answerIndex]}`}
+           </span>`
+        : "";
+
+      return `
+        <div class="card">
+          ${metaHtml}
+          <div class="question">${index + 1}. ${q.question}</div>
+          <ul class="options-list">${optionsHtml}</ul>
+          <div class="card-actions">
+            <button type="button" onclick="toggleSolution('${q.id}')">
+              ${isSolOpen ? "ব্যাখ্যা লুকান" : "ব্যাখ্যা দেখুন"}
+            </button>
+            ${feedbackHtml}
+          </div>
+          <div class="solution-box ${isSolOpen ? "open" : ""}">${q.solution}</div>
+        </div>
+      `;
+    }
+
+    function renderQuestions() {
+      updateActiveFilterPills();
+
+      const listEl = document.getElementById("questionList");
+      const countEl = document.getElementById("resultCount");
+      const filtered = getFilteredQuestions();
+
+      const totalMcq = questions.filter((q) => q.type === "MCQ").length;
+      const totalCq = questions.filter((q) => q.type === "CQ").length;
+      const mcqQuestions = filtered.filter((q) => q.type === "MCQ");
+      const correctCount = mcqQuestions.filter((q) => userAnswers[q.id] === q.answerIndex).length;
+
+      countEl.textContent = `দেখানো হচ্ছে: ${filtered.length}টি (মোট ${totalMcq} MCQ + ${totalCq} CQ) | MCQ সঠিক: ${correctCount}/${mcqQuestions.length}`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "<div class='subject-section'>কোনো প্রশ্ন পাওয়া যায়নি।</div>";
+        return;
+      }
+
+      const selectedSubject = document.getElementById("subjectFilter").value;
+      const subjectsToRender = selectedSubject ? [selectedSubject] : subjectOrder;
+
+      let runningIndex = 0;
+      const sectionsHtml = subjectsToRender.map((subj) => {
+        const subjItems = filtered.filter((q) => q.subject === subj);
+        if (subjItems.length === 0) return "";
+
+        const subjMcqCount = subjItems.filter((q) => q.type === "MCQ").length;
+        const subjCqCount = subjItems.filter((q) => q.type === "CQ").length;
+
+        const cardsHtml = subjItems.map((q) => {
+          const cardHtml = renderSingleCard(q, runningIndex);
+          runningIndex++;
+          return cardHtml;
+        }).join("");
+
+        return `
+          <section class="subject-section">
+            <div class="subject-section-header">
+              <h2 class="subject-heading">${subj}</h2>
+              <div class="subject-stats">
+                <span class="pill pill-type">MCQ: ${subjMcqCount}টি</span>
+                <span class="pill pill-year">CQ: ${subjCqCount}টি</span>
+              </div>
+            </div>
+            ${cardsHtml}
+          </section>
+        `;
+      }).join("");
+
+      listEl.innerHTML = sectionsHtml;
+    }
+
+    updateTimerUI();
+    renderQuestions();
+  </script>
+</body>
+</html>
